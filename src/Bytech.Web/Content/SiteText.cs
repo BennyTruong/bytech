@@ -194,8 +194,8 @@ public sealed record SiteText
         MenuLabel = "Menu",
 
         HeroEyebrow = "Benny Truong · IT and software engineering consultant",
-        HeroTitle = "Technical leadership,",
-        HeroTitleAccent = "from idea to operations.",
+        HeroTitle = "Technical expertise,",
+        HeroTitleAccent = "driving ideas to finished products in complex organisations.",
         HeroLead = "Bytech helps organisations build software, teams and platforms that stand the test of time.",
         HeroCta = "Get in touch",
 
