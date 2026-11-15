@@ -1,12 +1,12 @@
 name: Roll back production
 
-# Points :latest at an image that was built earlier. Every build is kept on Docker Hub
+# Points :production at an image that was built earlier. Every build is kept on Docker Hub
 # as sha-<short commit>, so any earlier version can be put back without a rebuild.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to point latest at, for example sha-c17e8a7"
+        description: "Tag to point production at, for example sha-c17e8a7"
         required: true
         type: string
 
@@ -27,7 +27,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Point latest at the chosen tag
+      - name: Point production at the chosen tag
         env:
           SOURCE_TAG: ${{ inputs.tag }}
-        run: docker buildx imagetools create --tag "$IMAGE_NAME:latest" "$IMAGE_NAME:$SOURCE_TAG"
+        run: docker buildx imagetools create --tag "$IMAGE_NAME:production" "$IMAGE_NAME:$SOURCE_TAG"

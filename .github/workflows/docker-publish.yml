@@ -2,7 +2,7 @@ name: Build, stage and promote
 
 # Build once, promote the same image:
 #   push to main -> image tagged :staging -> Keel rolls it out on staging.bytech.se
-#   approve the "production" environment -> :latest is pointed at that same image
+#   approve the "production" environment -> :production is pointed at that same image
 #   -> Keel rolls it out on bytech.se
 on:
   push:
@@ -69,9 +69,9 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # Retags inside the registry by digest: no rebuild, and :latest gets exactly the
+      # Retags inside the registry by digest: no rebuild, and :production gets exactly the
       # image this run built, even if :staging has moved on since
-      - name: Point latest at the image built in this run
+      - name: Point production at the image built in this run
         env:
           DIGEST: ${{ needs.build.outputs.digest }}
-        run: docker buildx imagetools create --tag "$IMAGE_NAME:latest" "$IMAGE_NAME@$DIGEST"
+        run: docker buildx imagetools create --tag "$IMAGE_NAME:production" "$IMAGE_NAME@$DIGEST"

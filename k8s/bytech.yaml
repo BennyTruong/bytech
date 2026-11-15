@@ -1,13 +1,16 @@
 # Replaces the old traefik/whoami placeholder in the existing "bytech" namespace.
 # Names (deployment, service, ingress, TLS secret) match the existing setup, so
 # certificates and domains are kept.
+#
+# Apply on the cluster machine, straight from GitHub (after the file is pushed to main):
+#   kubectl apply -f https://raw.githubusercontent.com/BennyTruong/bytech/main/k8s/bytech.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: bytech
   namespace: bytech
   annotations:
-    # Keel: poll Docker Hub and roll out when the digest behind :latest changes
+    # Keel: poll Docker Hub and roll out when the digest behind :production changes
     keel.sh/policy: force
     keel.sh/match-tag: "true"
     keel.sh/trigger: poll
@@ -26,7 +29,7 @@ spec:
         kubernetes.io/arch: arm64
       containers:
         - name: bytech-app
-          image: bennytruong/bytech:latest
+          image: bennytruong/bytech:production
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
