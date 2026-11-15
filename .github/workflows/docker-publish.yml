@@ -1,9 +1,12 @@
-name: Build and push arm64 image
+name: Build, stage and promote
 
+# Build once, promote the same image:
+#   push to main -> image tagged :staging -> Keel rolls it out on staging.bytech.se
+#   approve the "production" environment -> :latest is pointed at that same image
+#   -> Keel rolls it out on bytech.se
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
 
 env:
@@ -14,6 +17,8 @@ jobs:
   build:
     # Native arm64 runner (free for public repos), so no emulation is needed
     runs-on: ubuntu-24.04-arm
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,12 +33,13 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.IMAGE_NAME }}
+          # :staging moves with main; sha-<commit> stays put and is what rollback uses
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=staging,enable={{is_default_branch}}
             type=sha,format=short
-            type=semver,pattern={{version}}
 
-      - uses: docker/build-push-action@v6
+      - id: push
+        uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/arm64
@@ -42,3 +48,30 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  promote:
+    needs: build
+    # Only images built from main can reach production
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Waits for approval by a required reviewer (Settings -> Environments -> production)
+    environment: production
+    # A newer run replaces an older one that is still waiting for approval, so an old
+    # image cannot be approved by mistake after a newer one
+    concurrency:
+      group: promote-production
+      cancel-in-progress: true
+    steps:
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Retags inside the registry by digest: no rebuild, and :latest gets exactly the
+      # image this run built, even if :staging has moved on since
+      - name: Point latest at the image built in this run
+        env:
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: docker buildx imagetools create --tag "$IMAGE_NAME:latest" "$IMAGE_NAME@$DIGEST"

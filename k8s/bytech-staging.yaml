@@ -1,0 +1,100 @@
+# Staging copy of bytech.yaml, served on staging.bytech.se. Kept identical to production
+# apart from the namespace, the image tag, the host and the TLS secret, so that what is
+# tested here is what production gets.
+#
+# *.bytech.se already points at the cluster, so no DNS change is needed; cert-manager
+# issues the certificate for staging.bytech.se from the ingress below.
+#
+# Apply on the cluster machine, straight from GitHub (after the file is pushed to main):
+#   kubectl apply -f https://raw.githubusercontent.com/BennyTruong/bytech/main/k8s/bytech-staging.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bytech-staging
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bytech
+  namespace: bytech-staging
+  annotations:
+    # Keel: poll Docker Hub and roll out when the digest behind :staging changes
+    keel.sh/policy: force
+    keel.sh/match-tag: "true"
+    keel.sh/trigger: poll
+    keel.sh/pollSchedule: "@every 2m"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bytech
+  template:
+    metadata:
+      labels:
+        app: bytech
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      containers:
+        - name: bytech-app
+          image: bennytruong/bytech:staging
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bytech-service
+  namespace: bytech-staging
+spec:
+  selector:
+    app: bytech
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bytech-ingress
+  namespace: bytech-staging
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: staging.bytech.se
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: bytech-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - staging.bytech.se
+      secretName: staging-bytech-se-tls
