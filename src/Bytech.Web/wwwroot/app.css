@@ -399,25 +399,109 @@ h1:focus {
     color: var(--foreground-soft);
 }
 
-.area h3 {
-    font-size: clamp(1.5rem, 2.7vw, 2.125rem);
+/* Expertise: four cards in a 2x2 grid. On hover a card lifts, an accent line draws
+   across its top edge and a soft glow fades in at its top right corner. */
+
+.area-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.area-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 3.2vw, 2.75rem);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px hsl(218 45% 14% / .04);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.area-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-glow), var(--sky));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+.area-card::after {
+    content: "";
+    position: absolute;
+    top: -6rem;
+    right: -6rem;
+    width: 18rem;
+    height: 18rem;
+    background: radial-gradient(circle, hsl(212 85% 72% / .28), transparent 65%);
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;
+}
+
+.area-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.area-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(214 62% 44% / .35);
+    box-shadow: var(--shadow-medium);
+}
+
+.area-card:hover::before {
+    transform: scaleX(1);
+}
+
+.area-card:hover::after {
+    opacity: 1;
+}
+
+.area-card h3 {
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -.01em;
-    transition: color var(--transition);
 }
 
-.area:hover h3 {
-    color: var(--primary-glow);
+.area-text {
+    margin-top: .875rem;
+    margin-bottom: 1.75rem;
+    font-size: 1.0625rem;
+    color: var(--foreground-soft);
 }
 
-.row-body .area-keywords {
-    margin-top: 1rem;
+.area-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.area-tags li {
+    padding: .3125rem .75rem;
     font-size: .8125rem;
     font-weight: 500;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
+    color: var(--primary-light);
+    background: var(--tint);
+    border-radius: 999px;
+    transition: background-color var(--transition);
+}
+
+.area-card:hover .area-tags li {
+    background: var(--accent);
 }
 
 /* About */
@@ -669,6 +753,10 @@ h1:focus {
 
     .site-nav a {
         padding-block: .75rem;
+    }
+
+    .area-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .hero-areas {

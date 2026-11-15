@@ -55,15 +55,18 @@
             <p>@T.ExpertiseLead</p>
         </div>
 
-        <ul class="rows">
+        <ul class="area-grid">
             @foreach (var area in T.Areas)
             {
-                <li class="row area" id="@area.Id">
+                <li class="area-card" id="@area.Id">
                     <h3>@area.Title</h3>
-                    <div class="row-body">
-                        <p>@area.Text</p>
-                        <p class="area-keywords">@area.Keywords</p>
-                    </div>
+                    <p class="area-text">@area.Text</p>
+                    <ul class="area-tags">
+                        @foreach (var keyword in area.Keywords.Split('·', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            <li>@keyword</li>
+                        }
+                    </ul>
                 </li>
             }
         </ul>
