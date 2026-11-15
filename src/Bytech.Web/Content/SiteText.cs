@@ -116,8 +116,8 @@ public sealed record SiteText
         MenuLabel = "Meny",
 
         HeroEyebrow = "Benny Truong · Teknikkonsult inom IT och mjukvara",
-        HeroTitle = "Tekniskt ledarskap,",
-        HeroTitleAccent = "från idé till drift.",
+        HeroTitle = "Teknisk expertkompetens,",
+        HeroTitleAccent = "som driver idé till färdig produkt i komplexa organisationer.",
         HeroLead = "Bytech hjälper organisationer att bygga mjukvara, team och plattformar som håller över tid.",
         HeroCta = "Ta kontakt",
 
