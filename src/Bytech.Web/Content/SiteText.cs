@@ -81,7 +81,7 @@ public sealed record SiteText
         new("Mycronic", "mycronic.svg", 223, 32),
         new("X Shore", "x-shore.png", 640, 128),
         new("Kvadrat", "kvadrat.svg", 214, 40),
-        new("Alten", "alten.svg", 74, 120, KeepTones: true),
+        new("Alten", "alten.svg", 165, 36, KeepTones: true),
         new("Scania", "scania.svg", 567, 94),
         new("Traton", "traton.svg", 648, 110),
         new("Assa Abloy", "assa-abloy.svg", 189, 28),
