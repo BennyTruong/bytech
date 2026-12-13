@@ -686,6 +686,7 @@ img {
 
 .footer-bottom {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
@@ -693,6 +694,13 @@ img {
     padding-top: 2rem;
     border-top: 1px solid var(--on-dark-line);
     font-size: .875rem;
+}
+
+/* Company details sit under the copyright: Swedish procurement and brokers
+   look for the registration number and the F-tax approval. */
+.footer-legal {
+    display: grid;
+    gap: .35rem;
 }
 
 .footer-bottom p {

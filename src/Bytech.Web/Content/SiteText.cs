@@ -23,6 +23,9 @@ public sealed record SiteText
 {
     public const string LinkedInUrl = "https://www.linkedin.com/in/bennytruong/";
 
+    /// <summary>Company registration number. The same in both languages; the label differs.</summary>
+    public const string OrgNumber = "559321-6731";
+
     public required string Lang { get; init; }
     public required string BasePath { get; init; }
     public required string OtherLangPath { get; init; }
@@ -63,6 +66,8 @@ public sealed record SiteText
 
     public required string FooterBlurb { get; init; }
     public required string FooterLocation { get; init; }
+    public required string FooterOrgLabel { get; init; }
+    public required string FooterTaxStatus { get; init; }
 
     public required string NotFoundHeading { get; init; }
     public required string NotFoundText { get; init; }
@@ -163,7 +168,7 @@ public sealed record SiteText
                 "Styrsystem och mjukvaruarkitektur för el- och hybridfordon – från arbetsmaskiner till lastbilar på elväg – och en patenterad metod för bromsstyrning."),
         ],
 
-        ClientsHeading = "Kunder & Partners",
+        ClientsHeading = "Kunder, Partners & Tidigare bolag",
 
         ContactHeading = "Har du ett uppdrag i tankarna?",
         ContactLead = "Hör av dig, så tar vi det därifrån.",
@@ -171,6 +176,8 @@ public sealed record SiteText
 
         FooterBlurb = "Benny Truongs konsultbolag inom tekniskt ledarskap, mjukvaruutveckling och IT-infrastruktur – med bas i Stockholm.",
         FooterLocation = "Stockholm, Sverige",
+        FooterOrgLabel = "Org.nr",
+        FooterTaxStatus = "Godkänd för F-skatt",
 
         NotFoundHeading = "Sidan finns inte",
         NotFoundText = "Sidan du letar efter har flyttat eller har aldrig funnits.",
@@ -241,7 +248,7 @@ public sealed record SiteText
                 "Control systems and software architecture for electric and hybrid vehicles – from construction machines to trucks on electric roads – and a patented brake control method."),
         ],
 
-        ClientsHeading = "Clients & Partners",
+        ClientsHeading = "Clients, Partners & Previous Companies",
 
         ContactHeading = "Have an assignment in mind?",
         ContactLead = "Get in touch and we'll take it from there.",
@@ -249,6 +256,8 @@ public sealed record SiteText
 
         FooterBlurb = "Benny Truong's consultancy in technical leadership, software development and IT infrastructure – based in Stockholm.",
         FooterLocation = "Stockholm, Sweden",
+        FooterOrgLabel = "Company reg. no.",
+        FooterTaxStatus = "Approved for Swedish F-tax",
 
         NotFoundHeading = "Page not found",
         NotFoundText = "The page you are looking for has moved or never existed.",
