@@ -203,8 +203,10 @@ public sealed record SiteText
         ExperienceLead = "Över tretton år i roller mellan kod, arkitektur och ledning.",
         Roles =
         [
-            new("Senior systemarkitekt", "2026 –",
-                "Driver mjukvaruförändringar från idé till överenskommen systemlösning i en fordonsplattform som delas av flera varumärken."),
+            new("Technical Project Management Office - IT Infrastructure", "2026 –",
+                "Leder och samordnar tekniska IT-infrastrukturprojekt – från behov och beslutsunderlag till införande och uppföljning."),
+            new("Senior systemarkitekt", "2026",
+                "Drev mjukvaruförändringar från idé till överenskommen systemlösning i en fordonsplattform som delas av flera varumärken."),
             new("R&D-chef, Data & IT-infrastruktur", "2021 – 2026",
                 "Byggde upp team och molnbaserade data- och utvecklarplattformar, och ledde IT-styrningen över flera divisioner."),
             new("Konsultchef & teknisk ledare", "2019 – 2021",
@@ -316,8 +318,10 @@ public sealed record SiteText
         ExperienceLead = "More than thirteen years in roles spanning code, architecture and management.",
         Roles =
         [
-            new("Senior Systems Architect", "2026 –",
-                "Driving software changes from idea to agreed system solution in a vehicle platform shared by several brands."),
+            new("Technical Project Management Office - IT Infrastructure", "2026 –",
+                "Leading and coordinating technical IT infrastructure projects – from needs and decision support to rollout and follow-up."),
+            new("Senior Systems Architect", "2026",
+                "Drove software changes from idea to agreed system solution in a vehicle platform shared by several brands."),
             new("R&D Manager, Data & IT Infrastructure", "2021 – 2026",
                 "Built up teams and cloud-based data and developer platforms, and led IT governance across several divisions."),
             new("Consulting Manager & Technical Lead", "2019 – 2021",
