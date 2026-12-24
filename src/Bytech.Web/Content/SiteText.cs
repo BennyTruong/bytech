@@ -16,6 +16,47 @@ public sealed record Experience(string Role, string Period, string Text);
 public sealed record Client(string Name, string File, int Width, int Height, bool KeepTones = false);
 
 /// <summary>
+/// A recommendation, quoted as it was given. <paramref name="Title"/> is the role it was
+/// given from, always English, like the expertise titles. In <paramref name="Body"/>, a
+/// line that starts with "- " is a bullet; the rest are paragraphs.
+/// </summary>
+public sealed record Recommendation(string Name, string Title, IReadOnlyList<string> Body)
+{
+    /// <summary>Initials for the avatar, e.g. "Benny Truong" becomes "BT".</summary>
+    public string Initials =>
+        string.Concat(Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(word => word[0]));
+
+    /// <summary>
+    /// The body as blocks to render: a run of bullet lines becomes one list, every other
+    /// run becomes paragraphs. The "- " marker is stripped.
+    /// </summary>
+    public IEnumerable<(bool IsList, IReadOnlyList<string> Lines)> Blocks()
+    {
+        var lines = new List<string>();
+        bool? bullets = null;
+
+        foreach (var line in Body)
+        {
+            var isBullet = line.StartsWith("- ", StringComparison.Ordinal);
+
+            if (bullets is { } open && open != isBullet)
+            {
+                yield return (open, lines.ToArray());
+                lines.Clear();
+            }
+
+            bullets = isBullet;
+            lines.Add(isBullet ? line[2..] : line);
+        }
+
+        if (bullets is { } last)
+        {
+            yield return (last, lines.ToArray());
+        }
+    }
+}
+
+/// <summary>
 /// All copy on the site, in one place per language. Swedish is served on "/",
 /// English on "/en".
 /// </summary>
@@ -59,6 +100,10 @@ public sealed record SiteText
     public required IReadOnlyList<Experience> Roles { get; init; }
 
     public required string ClientsHeading { get; init; }
+
+    public required string RecommendationsHeading { get; init; }
+    public required string RecommendationsLead { get; init; }
+    public required IReadOnlyList<Recommendation> Recommendations { get; init; }
 
     public required string ContactHeading { get; init; }
     public required string ContactLead { get; init; }
@@ -170,6 +215,39 @@ public sealed record SiteText
 
         ClientsHeading = "Kunder, Partners & Tidigare bolag",
 
+        RecommendationsHeading = "Rekommendationer",
+        RecommendationsLead = "Ord från kollegor, medarbetare och beställare jag har arbetat med.",
+        Recommendations =
+        [
+            new("Christian Westlund", "Senior/Lead Software & Systems Engineer",
+            [
+                "Jag hade förmånen att ha Benny som chef under min tid som seniorkonsult på ALTEN Sweden.",
+                "Det som utmärker Benny är hans öppna sinne, genuina omtanke om människor och förmåga att skapa en arbetsmiljö där andra kan utvecklas och prestera på hög nivå. Han strävade alltid efter att underlätta för mig, såväl professionellt som privat och ge mig bästa möjliga förutsättningar att nå min fulla potential.",
+                "Ett konkret exempel som jag uppskattar särskilt är hur han genom sin förståelse och flexibilitet hjälpte mig att hitta ett arbetsupplägg som underlättade min dåvarande familjesituation, samtidigt som jag kunde fortsätta leverera på hög nivå för våra kunder. Hans stöd och förtroende betydde mycket för mig.",
+                "För mig är detta ett tydligt exempel på gott ledarskap – att förstå individens behov, undanröja hinder och skapa förutsättningar för andra att prestera på hög nivå. Bennys ledarskap gav mig det stöd och förtroende jag behövde för att fokusera på att leverera högkvalitativa lösningar och skapa värde för våra kunder.",
+                "Benny är inte bara en mycket bra chef, utan också en genuint sympatisk och prestigelös person. Jag kan varmt rekommendera Benny som chef och teknisk ledare till organisationer som värdesätter ett modernt, förtroendebaserat ledarskap där människors välmående och starka affärsresultat går hand i hand.",
+            ]),
+            new("Christer Thorén", "Project Leader",
+            [
+                "I vår utveckling av lastbilar för elvägar har Benny utvecklat en helt ny styrenhet som är vital för dessa bilar. Dessa lastbilar går nu i trafik med gott resultat. Benny har varit mycket noggrann och samtidigt snabb och lösningsinriktad. Vi är mycket nöjda med hans insats på Scania och kan ge våra fullaste rekommendationer.",
+            ]),
+            new("Atahan Tolunay", "Head of Engineering",
+            [
+                "Jag har jobbat med Benny i flera roller: som chefskollega på Alten, tekniskt i produktutvecklingsprojekt som X-Shore, och på senare tid som leverantör till honom för mjukvaruprojekt och -konsulter.",
+                "Benny kombinerar ett tydligt och handlingskraftigt ledarskap med en ovanlig helhetsförståelse för teknik, från mjukvara och data till IT-infrastruktur. Han har alltid varit den som identifierat de viktiga sakerna att förbättra i de organisationer han har jobbat i och prioriterat dem. Som beställare är han en av de tydligaste jag har samarbetat med, vilket gör det lätt att leverera rätt team och lösning.",
+                "Jag rekommenderar Benny varmt, både som teknisk ledare och som samarbetspartner.",
+            ]),
+            new("Henrik Berghäll", "Head of Electrical Distribution Systems",
+            [
+                "Bennys huvudsakliga arbetsuppgifter har varit:",
+                "- Funktionsutveckling av regleralgoritmer för drivlina i hjullastare inom underområdet Electromobility",
+                "- Kravställning av funktioner och lösningar",
+                "- Implementation och test av fordonsburen mjukvara med Matlab/Simulink och relaterade verktyg i Mathworks verktygskedja",
+                "Benny har arbetat som utvecklare inom ramen för ett större utvecklingsprojekt. Detta har inneburit självständig planering och drivning av egna arbetsuppgifter inom tilldelat område. Det har också inneburit nära samarbete med medarbetare och projektledare inom såväl egen avdelning som andra avdelningar.",
+                "Benny har utfört samtliga ovanstående arbetsuppgifter på ett mycket bra sätt. Jag ger Benny våra allra bästa rekommendationer.",
+            ]),
+        ],
+
         ContactHeading = "Har du ett uppdrag i tankarna?",
         ContactLead = "Hör av dig, så tar vi det därifrån.",
         ContactCta = "Kontakta mig på LinkedIn",
@@ -249,6 +327,39 @@ public sealed record SiteText
         ],
 
         ClientsHeading = "Clients, Partners & Previous Companies",
+
+        RecommendationsHeading = "Recommendations",
+        RecommendationsLead = "Words from colleagues, team members and clients I have worked with.",
+        Recommendations =
+        [
+            new("Christian Westlund", "Senior/Lead Software & Systems Engineer",
+            [
+                "I had the privilege of having Benny as my manager during my time as a senior consultant at ALTEN Sweden.",
+                "What sets Benny apart is his open mind, his genuine care for people and his ability to create a working environment where others can grow and perform at a high level. He always sought to make things easier for me, professionally as well as privately, and to give me the best possible conditions to reach my full potential.",
+                "One concrete example I appreciate in particular is how his understanding and flexibility helped me find a way of working that eased my family situation at the time, while I could keep delivering at a high level for our clients. His support and trust meant a great deal to me.",
+                "To me this is a clear example of good leadership – understanding the needs of the individual, removing obstacles and creating the conditions for others to perform at a high level. Benny's leadership gave me the support and trust I needed to focus on delivering high-quality solutions and creating value for our clients.",
+                "Benny is not only a very good manager, but also a genuinely likeable and unpretentious person. I warmly recommend Benny as a manager and technical lead to organisations that value modern, trust-based leadership where people's well-being and strong business results go hand in hand.",
+            ]),
+            new("Christer Thorén", "Project Leader",
+            [
+                "In our development of trucks for electric roads, Benny developed an entirely new control unit that is vital to these vehicles. The trucks are now running in traffic with good results. Benny has been very thorough and at the same time fast and solution-oriented. We are very pleased with his work at Scania and can give him our fullest recommendation.",
+            ]),
+            new("Atahan Tolunay", "Head of Engineering",
+            [
+                "I have worked with Benny in several roles: as a fellow manager at Alten, technically in product development projects such as X-Shore, and more recently as a supplier to him for software projects and consultants.",
+                "Benny combines clear and decisive leadership with an unusually complete understanding of technology, from software and data to IT infrastructure. He has always been the one to identify the important things to improve in the organisations he has worked in, and to prioritise them. As a client he is one of the clearest I have worked with, which makes it easy to deliver the right team and the right solution.",
+                "I warmly recommend Benny, both as a technical lead and as a partner.",
+            ]),
+            new("Henrik Berghäll", "Head of Electrical Distribution Systems",
+            [
+                "Benny's main responsibilities have been:",
+                "- Function development of driveline control algorithms for wheel loaders within the Electromobility area",
+                "- Specifying requirements for functions and solutions",
+                "- Implementation and testing of in-vehicle software with Matlab/Simulink and related tools in the Mathworks toolchain",
+                "Benny has worked as a developer within a larger development project. This has meant independently planning and driving his own tasks within his assigned area. It has also meant close collaboration with colleagues and project managers, both within his own department and in others.",
+                "Benny has carried out all of the above tasks very well. I give Benny our very best recommendation.",
+            ]),
+        ],
 
         ContactHeading = "Have an assignment in mind?",
         ContactLead = "Get in touch and we'll take it from there.",

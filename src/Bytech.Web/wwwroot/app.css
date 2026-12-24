@@ -598,6 +598,121 @@ img {
     opacity: 1;
 }
 
+/* Recommendations: a wall of quotes. The texts differ a lot in length, so the cards
+   flow down two columns and fill where they fit, rather than sitting in a grid that
+   would stretch the short quote to the height of the long one. */
+
+.quotes {
+    columns: 2;
+    column-gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.quotes > li {
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    break-inside: avoid;
+}
+
+.quote {
+    position: relative;
+    margin: 0;
+    padding: clamp(1.75rem, 3.2vw, 2.5rem);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px hsl(218 45% 14% / .04);
+    transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+/* A quotation mark set large and faint, cropped by the top edge of the card. */
+.quote::before {
+    content: "\201C";
+    position: absolute;
+    top: -1.25rem;
+    right: 1.5rem;
+    font-size: 7rem;
+    line-height: 1;
+    color: var(--tint);
+    pointer-events: none;
+}
+
+.quote > * {
+    position: relative;
+}
+
+.quote:hover {
+    border-color: hsl(214 62% 44% / .35);
+    box-shadow: var(--shadow-medium);
+}
+
+.quote-body {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--foreground-soft);
+    text-wrap: pretty;
+}
+
+.quote-body > * + * {
+    margin-top: 1rem;
+}
+
+.quote-list {
+    display: grid;
+    gap: .5rem;
+}
+
+.quote-list li {
+    padding-left: 1.125rem;
+}
+
+.quote-list li::before {
+    content: "";
+    display: inline-block;
+    width: .375rem;
+    height: .375rem;
+    margin-left: -1.125rem;
+    margin-right: .75rem;
+    vertical-align: .2em;
+    background: var(--primary-glow);
+    border-radius: 999px;
+}
+
+.quote-by {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.quote-initials {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--primary-light);
+    background: var(--tint);
+    border-radius: 999px;
+}
+
+.quote-name {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.quote-title {
+    display: block;
+    font-size: .875rem;
+    line-height: 1.35;
+    color: var(--muted-foreground);
+}
+
 /* Contact */
 
 .contact,
@@ -733,6 +848,10 @@ img {
 
     .client-logos li {
         flex-basis: 33.333%;
+    }
+
+    .quotes {
+        columns: 1;
     }
 }
 

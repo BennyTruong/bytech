@@ -125,6 +125,54 @@
     </div>
 </section>
 
+<section class="section recommendations" id="recommendations" aria-labelledby="recommendations-heading">
+    <div class="container">
+        <div class="section-head">
+            <h2 id="recommendations-heading">@T.RecommendationsHeading</h2>
+            <p>@T.RecommendationsLead</p>
+        </div>
+
+        <ul class="quotes">
+            @foreach (var quote in T.Recommendations)
+            {
+                <li>
+                    <figure class="quote">
+                        <blockquote class="quote-body">
+                            @foreach (var (isList, lines) in quote.Blocks())
+                            {
+                                if (isList)
+                                {
+                                    <ul class="quote-list">
+                                        @foreach (var line in lines)
+                                        {
+                                            <li>@line</li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    foreach (var line in lines)
+                                    {
+                                        <p>@line</p>
+                                    }
+                                }
+                            }
+                        </blockquote>
+
+                        <figcaption class="quote-by">
+                            <span class="quote-initials" aria-hidden="true">@quote.Initials</span>
+                            <span>
+                                <span class="quote-name">@quote.Name</span>
+                                <span class="quote-title">@quote.Title</span>
+                            </span>
+                        </figcaption>
+                    </figure>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
 <section class="section section-tint contact" id="contact">
     <div class="container">
         <h2>@T.ContactHeading</h2>
