@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Bytech.Web.Content;
 
 /// <summary>
-/// schema.org data (JSON-LD) for the start page. It tells search engines and AI agents, in a
+/// schema.org data (JSON-LD) for the start page and the consultant profile. It tells search engines and AI agents, in a
 /// form they can read without guessing, who is behind Bytech and what the company does.
 /// Employers are left out here too.
 /// </summary>
@@ -117,6 +117,60 @@ public static class StructuredData
             ["@graph"] = new object[] { website, company, person, page },
         };
 
+        return Serialize(document);
+    }
+
+    /// <summary>
+    /// The JSON-LD document for the consultant profile. The person has the same id as on the main
+    /// site, so that both pages are read as being about the same Benny Truong.
+    /// </summary>
+    public static string ForProfile(SiteText t, ProfileText p)
+    {
+        var pageUrl = ProfileSite.Url + (t.IsEnglish ? "/en" : "/");
+
+        var company = new Dictionary<string, object>
+        {
+            ["@type"] = "ProfessionalService",
+            ["@id"] = CompanyId,
+            ["name"] = "Bytech",
+            ["url"] = SiteUrl + "/",
+        };
+
+        var person = new Dictionary<string, object>
+        {
+            ["@type"] = "Person",
+            ["@id"] = PersonId,
+            ["name"] = "Benny Truong",
+            ["jobTitle"] = p.HeroRole,
+            ["description"] = p.MetaDescription,
+            ["image"] = ProfileSite.Url + "/img/profile/benny-truong.jpg",
+            ["url"] = ProfileSite.Url + "/",
+            ["sameAs"] = new[] { SiteText.LinkedInUrl },
+            ["worksFor"] = Ref(CompanyId),
+            ["knowsAbout"] = p.SkillGroups.SelectMany(group => group.Skills).ToArray(),
+            ["knowsLanguage"] = new[] { "sv", "en" },
+        };
+
+        var page = new Dictionary<string, object>
+        {
+            ["@type"] = "ProfilePage",
+            ["@id"] = pageUrl + "#page",
+            ["url"] = pageUrl,
+            ["name"] = p.PageTitle,
+            ["description"] = p.MetaDescription,
+            ["inLanguage"] = t.Lang,
+            ["mainEntity"] = Ref(PersonId),
+        };
+
+        return Serialize(new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[] { company, person, page },
+        });
+    }
+
+    private static string Serialize(Dictionary<string, object> document)
+    {
         // The default encoder escapes <, > and & as \uXXXX, so the result is safe inside <script>.
         return JsonSerializer.Serialize(document);
     }

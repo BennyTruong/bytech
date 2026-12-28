@@ -1,0 +1,259 @@
+@page "/benny"
+@page "/en/benny"
+
+@* The consultant profile, the start page of benny.bytech.se. See Content/ProfileSite.cs. *@
+
+<PageTitle>@P.PageTitle</PageTitle>
+
+<HeadContent>
+    <link rel="stylesheet" href="@Assets["profile.css"]" />
+    <meta name="description" content="@P.MetaDescription" />
+    <link rel="canonical" href="@PageUrl" />
+    <link rel="alternate" hreflang="sv" href="@($"{ProfileSite.Url}/")" />
+    <link rel="alternate" hreflang="en" href="@($"{ProfileSite.Url}/en")" />
+    <link rel="alternate" hreflang="x-default" href="@($"{ProfileSite.Url}/")" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Bytech" />
+    <meta property="og:title" content="@P.PageTitle" />
+    <meta property="og:description" content="@P.MetaDescription" />
+    <meta property="og:url" content="@PageUrl" />
+    <meta property="og:locale" content="@(T.IsEnglish ? "en_GB" : "sv_SE")" />
+    <meta property="og:locale:alternate" content="@(T.IsEnglish ? "sv_SE" : "en_GB")" />
+    <meta property="og:image" content="@ShareImage" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@P.PageTitle" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content="Benny Truong" />
+    @((MarkupString)$"<script type=\"application/ld+json\">{StructuredData.ForProfile(T, P)}</script>")
+</HeadContent>
+
+<section class="hero profile-hero">
+    <div class="container profile-hero-inner">
+        <div class="profile-intro">
+            <p class="eyebrow">@P.HeroEyebrow</p>
+            <h1>
+                Benny Truong
+                <span class="hero-accent">@P.HeroRole</span>
+            </h1>
+            <p class="hero-lead">@P.HeroLead</p>
+            <div class="profile-actions">
+                <a class="button button-light" href="@T.Anchor("contact")">@P.HeroPrimaryCta <Icon Name="arrow" /></a>
+                <a class="button button-glass" href="@T.Anchor("experience")">@P.HeroSecondaryCta</a>
+            </div>
+        </div>
+
+        <div class="profile-photo">
+            <img src="@Assets["img/profile/benny-truong-960.webp"]"
+                 srcset="@($"{Assets["img/profile/benny-truong-480.webp"]} 480w, {Assets["img/profile/benny-truong-960.webp"]} 960w")"
+                 sizes="(max-width: 56rem) 12rem, 27rem"
+                 alt="@P.PhotoAlt" width="960" height="960" fetchpriority="high" />
+        </div>
+    </div>
+
+    <div class="container">
+        <ul class="profile-facts">
+            @foreach (var fact in P.Facts)
+            {
+                <li>
+                    <strong>@fact.Value</strong>
+                    <span>@fact.Label</span>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<section class="section" id="profile">
+    <div class="container">
+        <div class="summary-grid">
+            <div class="box summary-main">
+                <h2 class="eyebrow">@P.SummaryHeading</h2>
+                <p class="summary-statement">@P.SummaryStatement</p>
+                @foreach (var paragraph in P.SummaryParagraphs)
+                {
+                    <p class="summary-text">@paragraph</p>
+                }
+            </div>
+
+            <div class="box summary-side">
+                <h3>@P.RolesHeading</h3>
+                <ul class="area-tags">
+                    @foreach (var role in P.Roles)
+                    {
+                        <li>@role</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="box summary-side">
+                <h3>@P.IndustriesHeading</h3>
+                <ul class="area-tags">
+                    @foreach (var industry in P.Industries)
+                    {
+                        <li>@industry</li>
+                    }
+                </ul>
+            </div>
+
+            @foreach (var strength in P.Strengths)
+            {
+                <div class="box summary-strength">
+                    <span class="box-icon"><Icon Name="@strength.Icon" /></span>
+                    <h3>@strength.Title</h3>
+                    <p>@strength.Text</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section-tint" id="experience">
+    <div class="container">
+        <div class="section-head section-head-split">
+            <div>
+                <h2>@P.ExperienceHeading</h2>
+                <p>@P.ExperienceLead</p>
+            </div>
+            @* Needs script, so it stays hidden until site.js shows it. The boxes open without it. *@
+            <button class="toggle-all" type="button" hidden data-toggle-all
+                    data-label-open="@P.ExpandAll" data-label-close="@P.CollapseAll">@P.ExpandAll</button>
+        </div>
+
+        <div class="experience-grid">
+            <ul class="jobs">
+                @foreach (var job in P.Jobs)
+                {
+                    <li class="job">
+                        <details id="@job.Id" open="@(job == P.Jobs[0])" data-job>
+                            <summary>
+                                <span class="job-logo">
+                                    @if (job.Logo is { } logo)
+                                    {
+                                        <img class="@(logo.KeepTones ? "keep-tones" : null)" src="@Assets[$"img/clients/{logo.File}"]"
+                                             alt="" width="@logo.Width" height="@logo.Height" loading="lazy" />
+                                    }
+                                    else
+                                    {
+                                        <img src="@Assets["img/bytech-logo.png"]" alt="" width="199" height="61" loading="lazy" />
+                                    }
+                                </span>
+                                <h3>@job.Role</h3>
+                                <span class="job-meta"><span class="job-company">@job.Company</span> <span class="job-period">@job.Period</span></span>
+                                <span class="job-summary">@job.Summary</span>
+                                <span class="job-chevron"><Icon Name="chevron" /></span>
+                            </summary>
+
+                            <div class="job-body">
+                                <ul class="job-highlights">
+                                    @foreach (var highlight in job.Highlights)
+                                    {
+                                        <li>@highlight</li>
+                                    }
+                                </ul>
+                                @if (job.Result is not null)
+                                {
+                                    <p class="job-result"><strong>@P.ResultLabel</strong> @job.Result</p>
+                                }
+                            </div>
+                        </details>
+
+                        @* Outside the part that opens, so the skills can be scanned with every box closed. *@
+                        <ul class="area-tags">
+                            @foreach (var tag in job.Tags)
+                            {
+                                <li>@tag</li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+
+            <aside class="experience-side">
+                <div class="box skills" id="skills">
+                    <h2>@P.SkillsHeading</h2>
+                    <p>@P.SkillsLead</p>
+                    <div class="skill-groups">
+                        @foreach (var group in P.SkillGroups)
+                        {
+                            <div>
+                                <h3>@group.Title</h3>
+                                <ul class="area-tags">
+                                    @foreach (var skill in group.Skills)
+                                    {
+                                        <li>@skill</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="side-contact">
+                    <p class="side-contact-heading">@P.SideContactHeading</p>
+                    <p>@P.SideContactText</p>
+                    <a class="button button-light" href="@T.Anchor("contact")">@P.HeroPrimaryCta <Icon Name="arrow" /></a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="education">
+    <div class="container">
+        <div class="section-head">
+            <h2>@P.EducationHeading</h2>
+            <p>@P.EducationLead</p>
+        </div>
+
+        <div class="education-grid">
+            <div class="box">
+                <span class="box-icon"><Icon Name="degree" /></span>
+                <p class="box-label">@P.DegreeLabel</p>
+                <h3>@P.DegreeTitle</h3>
+                <p>@P.DegreeText</p>
+            </div>
+            <div class="box">
+                <span class="box-icon"><Icon Name="idea" /></span>
+                <p class="box-label">@P.PatentLabel</p>
+                <h3>@P.PatentTitle</h3>
+                <p>@P.PatentText</p>
+            </div>
+        </div>
+
+        <h3 class="courses-heading">@P.CoursesHeading</h3>
+        <ol class="courses">
+            @foreach (var course in P.Courses)
+            {
+                <li>
+                    <span class="course-year">@course.Year</span>
+                    <span class="course-name">@course.Name</span>
+                    <span class="course-area">@course.Area</span>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<section class="section section-tint contact" id="contact">
+    <div class="container">
+        <h2>@P.ContactHeading</h2>
+        <p>@P.ContactLead</p>
+        <div class="contact-actions">
+            <a class="button button-primary" href="@SiteText.LinkedInUrl" target="_blank" rel="noopener noreferrer">
+                <Icon Name="linkedin" /> @T.ContactCta
+            </a>
+            <a class="button button-quiet" href="@T.MainAnchor("recommendations")">
+                @P.RecommendationsCta <Icon Name="arrow" />
+            </a>
+        </div>
+    </div>
+</section>
+
+@code {
+    [CascadingParameter] public required SiteText T { get; set; }
+
+    private ProfileText P => ProfileText.For(T);
+    private string PageUrl => ProfileSite.Url + (T.IsEnglish ? "/en" : "/");
+    private string ShareImage => $"{ProfileSite.Url}/img/profile/share-{T.Lang}.jpg";
+}

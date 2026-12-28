@@ -120,6 +120,12 @@ public sealed record SiteText
 
     public bool IsEnglish => Lang == "en";
 
+    /// <summary>True on the consultant profile, which shares header, footer and copy with the main site.</summary>
+    public bool IsProfile { get; private init; }
+
+    /// <summary>Start page of the main site. The same as <see cref="BasePath"/>, except on the profile.</summary>
+    public string MainPath { get => field ?? BasePath; private init; }
+
     /// <summary>Image shown when the page is shared in social media and chat apps (1200 × 630).</summary>
     public string ShareImagePath => IsEnglish ? "/img/share-en.png" : "/img/share-sv.png";
 
@@ -141,12 +147,35 @@ public sealed record SiteText
     /// <summary>Link to a section on the start page. Absolute, because of &lt;base href="/"&gt;.</summary>
     public string Anchor(string id) => $"{BasePath}#{id}";
 
+    /// <summary>Link to a section on the main site's start page, also from the profile.</summary>
+    public string MainAnchor(string id) => $"{MainPath}#{id}";
+
     public static SiteText For(NavigationManager nav)
     {
         var path = nav.ToBaseRelativePath(nav.Uri).Split('?', '#')[0].Trim('/');
         var english = path.Equals("en", StringComparison.OrdinalIgnoreCase)
             || path.StartsWith("en/", StringComparison.OrdinalIgnoreCase);
-        return english ? En : Sv;
+        var text = english ? En : Sv;
+
+        // On its own host the profile owns "/" and "/en", and the main site is another address.
+        if (ProfileSite.IsHost(new Uri(nav.Uri).Host))
+        {
+            return text with { IsProfile = true, MainPath = StructuredData.SiteUrl + text.BasePath };
+        }
+
+        // On staging and in local runs it sits next to the main site.
+        if (ProfileSite.IsPath("/" + path))
+        {
+            return text with
+            {
+                IsProfile = true,
+                MainPath = text.BasePath,
+                BasePath = english ? ProfileSite.PathEn : ProfileSite.PathSv,
+                OtherLangPath = english ? ProfileSite.PathSv : ProfileSite.PathEn,
+            };
+        }
+
+        return text;
     }
 
     public static SiteText Sv { get; } = new()

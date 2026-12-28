@@ -14,7 +14,7 @@
                 <ul>
                     @foreach (var area in T.Areas)
                     {
-                        <li><a href="@T.Anchor(area.Id)">@area.Title</a></li>
+                        <li><a href="@T.MainAnchor(area.Id)">@area.Title</a></li>
                     }
                 </ul>
             </div>

@@ -1,14 +1,14 @@
 <header class="site-header" data-site-header>
     <div class="container header-inner">
-        <a class="brand" href="@T.BasePath" aria-label="Bytech">
+        <a class="brand" href="@T.MainPath" aria-label="Bytech">
             <img src="@Assets["img/bytech-logo.png"]" alt="Bytech" width="199" height="61" />
         </a>
 
         <nav class="site-nav" id="site-nav">
-            <a href="@T.Anchor("expertise")">@T.NavExpertise</a>
-            <a href="@T.Anchor("about")">@T.NavAbout</a>
-            <a href="@T.Anchor("experience")">@T.NavExperience</a>
-            <a href="@T.Anchor("contact")">@T.NavContact</a>
+            @foreach (var (id, label) in Links)
+            {
+                <a href="@T.Anchor(id)">@label</a>
+            }
         </nav>
 
         <div class="header-actions">
@@ -27,4 +27,11 @@
 
 @code {
     [CascadingParameter] public required SiteText T { get; set; }
+
+    private IReadOnlyList<(string Id, string Label)> Links => T.IsProfile
+        ? ProfileLinks(ProfileText.For(T))
+        : [("expertise", T.NavExpertise), ("about", T.NavAbout), ("experience", T.NavExperience), ("contact", T.NavContact)];
+
+    private static IReadOnlyList<(string Id, string Label)> ProfileLinks(ProfileText p) =>
+        [("profile", p.NavProfile), ("experience", p.NavExperience), ("skills", p.NavSkills), ("education", p.NavEducation), ("contact", p.NavContact)];
 }
