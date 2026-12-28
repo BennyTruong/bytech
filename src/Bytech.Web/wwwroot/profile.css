@@ -600,6 +600,11 @@
         column-gap: 2rem;
     }
 
+    /* With an odd number of groups the last one takes the whole row. */
+    .skill-groups > div:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
     /* In one column it would come right before the page's own contact section. */
     .side-contact {
         display: none;

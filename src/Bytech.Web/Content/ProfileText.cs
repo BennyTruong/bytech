@@ -114,7 +114,7 @@ public sealed record ProfileText
         ],
 
         SummaryHeading = "Profil",
-        SummaryStatement = "Jag har arbetat som utvecklare, arkitekt och chef, och rör mig vant mellan rollerna.",
+        SummaryStatement = "Jag har arbetat som utvecklare, arkitekt och chef, och rör mig smidigt mellan rollerna.",
         SummaryParagraphs =
         [
             "Jag började med styrsystem för elfordon och har sedan dess lett konsulter, utvecklingsteam och en R&D-grupp. Därför kan jag prata kod med utvecklare, krav med projektledare och prioriteringar med ledningen.",
@@ -123,7 +123,7 @@ public sealed record ProfileText
         RolesHeading = "Roller jag tar",
         Roles = ["Teknisk projektledare", "Systemarkitekt", "R&D-chef", "Tech lead", "Produktägare"],
         IndustriesHeading = "Branscher jag kan",
-        Industries = ["Fordon", "Elektronikproduktion", "Anläggningsmaskiner", "Eldrivna båtar", "Sportteknik"],
+        Industries = ["Produktutveckling", "Mjukvara", "Dataplattformar", "IT", "Elektrifiering", "Chiptillverkning", "Fordon", "Nätverk"],
         Strengths =
         [
             new("team", "Leder team",
@@ -247,8 +247,6 @@ public sealed record ProfileText
                 ["Kubernetes", "Docker", "Azure", "Terraform", "Ansible", "Helm", "CI/CD", "Traefik", "Linux"]),
             new("Data & AI",
                 ["Dataplattformar", "Datastyrning", "Dashboards", "Claude Code", "ChatGPT & Codex", "Ollama", "LM Studio"]),
-            new("Inbyggda system & fordon",
-                ["Realtidsmjukvara", "CAN & LIN", "AUTOSAR", "MATLAB/Simulink", "SIL & HIL", "CANoe & CANalyzer"]),
             new("Säkerhet & drift",
                 ["IT governance", "NIS2", "CRA", "ISO 26262", "Nätverk & VLAN", "Övervakning & loggning", "Backup"]),
         ],
@@ -258,11 +256,11 @@ public sealed record ProfileText
 
         EducationHeading = "Utbildning & utveckling",
         EducationLead = "En teknisk grund från KTH, påbyggd med ledarskap och systems engineering.",
-        DegreeLabel = "KTH Kungliga Tekniska högskolan · 2009\u00A0–\u00A02014",
+        DegreeLabel = "KTH Kungliga Tekniska högskolan · 2009\u00A0–\u2060\u00A02014",
         DegreeTitle = "Civilingenjör, Software Engineering",
-        DegreeText = "Masterexamen med ett examensarbete som lade grunden till en uppfinning.",
-        PatentLabel = "Uppfinning · 2016",
-        PatentTitle = "Metod för styrning av bromskrafter hos en arbetsmaskin",
+        DegreeText = "Masterexamen med ett examensarbete som lade grunden till ett patent.",
+        PatentLabel = "Patent · 2016",
+        PatentTitle = "Optimerad bromsfördelning för fordon",
         PatentText = "Bygger på resultaten från mitt examensarbete.",
         CoursesHeading = "Kurser & certifieringar",
         Courses =
@@ -314,7 +312,7 @@ public sealed record ProfileText
         RolesHeading = "Roles I take on",
         Roles = ["Technical project manager", "Systems architect", "R&D manager", "Tech lead", "Product owner"],
         IndustriesHeading = "Industries I know",
-        Industries = ["Automotive", "Electronics manufacturing", "Construction machines", "Electric boats", "Sports technology"],
+        Industries = ["Product development", "Software", "Data platforms", "IT", "Electrification", "Chip manufacturing", "Automotive", "Networks"],
         Strengths =
         [
             new("team", "Leading teams",
@@ -438,8 +436,6 @@ public sealed record ProfileText
                 ["Kubernetes", "Docker", "Azure", "Terraform", "Ansible", "Helm", "CI/CD", "Traefik", "Linux"]),
             new("Data & AI",
                 ["Data platforms", "Data governance", "Dashboards", "Claude Code", "ChatGPT & Codex", "Ollama", "LM Studio"]),
-            new("Embedded systems & vehicles",
-                ["Real-time software", "CAN & LIN", "AUTOSAR", "MATLAB/Simulink", "SIL & HIL", "CANoe & CANalyzer"]),
             new("Security & operations",
                 ["IT governance", "NIS2", "CRA", "ISO 26262", "Networks & VLAN", "Monitoring & logging", "Backup"]),
         ],
@@ -449,11 +445,11 @@ public sealed record ProfileText
 
         EducationHeading = "Education & development",
         EducationLead = "A technical foundation from KTH, extended with leadership and systems engineering.",
-        DegreeLabel = "KTH Royal Institute of Technology · 2009\u00A0–\u00A02014",
+        DegreeLabel = "KTH Royal Institute of Technology · 2009\u00A0–\u2060\u00A02014",
         DegreeTitle = "M.Sc. in Engineering, Software Engineering",
-        DegreeText = "A master's degree with a thesis that laid the foundation for an invention.",
-        PatentLabel = "Invention · 2016",
-        PatentTitle = "Method for controlling brake forces of a working machine",
+        DegreeText = "A master's degree with a thesis that laid the foundation for a patent.",
+        PatentLabel = "Patent · 2016",
+        PatentTitle = "Optimised brake distribution for vehicles",
         PatentText = "Based on the results of my master's thesis.",
         CoursesHeading = "Courses & certifications",
         Courses =
