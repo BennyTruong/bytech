@@ -250,8 +250,8 @@ public sealed record PortfolioText
             new("Servrar och lagring", StorageTools),
         ],
 
-        ContactHeading = "Behövs någon som kan både designa och driva?",
-        ContactLead = "Uppdrag tas via Bytech. Några rader om behovet räcker för att komma igång.",
+        ContactHeading = "Behövs någon som kan både utveckla och drifta?",
+        ContactLead = "Några rader om behovet räcker för att komma igång.",
         ContactCta = "Ta kontakt på LinkedIn",
         RecommendationsCta = "Läs rekommendationer",
         CodeCta = "Visa koden",
@@ -388,8 +388,8 @@ public sealed record PortfolioText
             new("Servers and storage", StorageTools),
         ],
 
-        ContactHeading = "Need someone who can both design it and run it?",
-        ContactLead = "Assignments are taken on through Bytech. A few lines about what is needed is enough to get started.",
+        ContactHeading = "Need someone who can both develop it and run it?",
+        ContactLead = "A few lines about what is needed is enough to get started.",
         ContactCta = "Get in touch on LinkedIn",
         RecommendationsCta = "Read recommendations",
         CodeCta = "See the code",
