@@ -251,7 +251,7 @@ public sealed record PortfolioText
         ],
 
         ContactHeading = "Behövs någon som kan både utveckla och drifta?",
-        ContactLead = "Några rader om behovet räcker för att komma igång.",
+        ContactLead = "Vill du veta mer eller ta ett kort samtal över en kaffe?",
         ContactCta = "Ta kontakt på LinkedIn",
         RecommendationsCta = "Läs rekommendationer",
         CodeCta = "Visa koden",
@@ -389,7 +389,7 @@ public sealed record PortfolioText
         ],
 
         ContactHeading = "Need someone who can both develop it and run it?",
-        ContactLead = "A few lines about what is needed is enough to get started.",
+        ContactLead = "Want to know more, or have a short chat over a coffee?",
         ContactCta = "Get in touch on LinkedIn",
         RecommendationsCta = "Read recommendations",
         CodeCta = "See the code",
