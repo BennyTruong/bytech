@@ -1,0 +1,32 @@
+# The address of the portfolio, portfolio.bytech.se. It is served by the same app as bytech.se,
+# so this only adds a route to the existing service in the "bytech" namespace.
+#
+# Kept apart from bytech.yaml so that the running sites and their certificate are left alone.
+# *.bytech.se already reaches Traefik through the tunnel, so no DNS change is needed, and there is
+# no secretName: Traefik answers with its default certificate, as it does for unknown hosts today.
+#
+# Apply once, after the portfolio has been approved for production:
+#   kubectl apply -f https://raw.githubusercontent.com/BennyTruong/bytech/main/k8s/portfolio.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portfolio-ingress
+  namespace: bytech
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: portfolio.bytech.se
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: bytech-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - portfolio.bytech.se

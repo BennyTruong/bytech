@@ -120,10 +120,13 @@ public sealed record SiteText
 
     public bool IsEnglish => Lang == "en";
 
-    /// <summary>True on the consultant profile, which shares header, footer and copy with the main site.</summary>
-    public bool IsProfile { get; private init; }
+    /// <summary>
+    /// The site the page belongs to when it is not the main one. These sites share header, footer
+    /// and copy with the main site.
+    /// </summary>
+    public SubSite? Site { get; private init; }
 
-    /// <summary>Start page of the main site. The same as <see cref="BasePath"/>, except on the profile.</summary>
+    /// <summary>Start page of the main site. The same as <see cref="BasePath"/>, except on the other sites.</summary>
     public string MainPath { get => field ?? BasePath; private init; }
 
     /// <summary>Image shown when the page is shared in social media and chat apps (1200 × 630).</summary>
@@ -147,7 +150,7 @@ public sealed record SiteText
     /// <summary>Link to a section on the start page. Absolute, because of &lt;base href="/"&gt;.</summary>
     public string Anchor(string id) => $"{BasePath}#{id}";
 
-    /// <summary>Link to a section on the main site's start page, also from the profile.</summary>
+    /// <summary>Link to a section on the main site's start page, also from the other sites.</summary>
     public string MainAnchor(string id) => $"{MainPath}#{id}";
 
     public static SiteText For(NavigationManager nav)
@@ -157,21 +160,21 @@ public sealed record SiteText
             || path.StartsWith("en/", StringComparison.OrdinalIgnoreCase);
         var text = english ? En : Sv;
 
-        // On its own host the profile owns "/" and "/en", and the main site is another address.
-        if (ProfileSite.IsHost(new Uri(nav.Uri).Host))
+        // On its own host a site owns "/" and "/en", and the main site is another address.
+        if (SubSite.ForHost(new Uri(nav.Uri).Host) is { } hostSite)
         {
-            return text with { IsProfile = true, MainPath = StructuredData.SiteUrl + text.BasePath };
+            return text with { Site = hostSite, MainPath = StructuredData.SiteUrl + text.BasePath };
         }
 
         // On staging and in local runs it sits next to the main site.
-        if (ProfileSite.IsPath("/" + path))
+        if (SubSite.ForPath("/" + path) is { } site)
         {
             return text with
             {
-                IsProfile = true,
+                Site = site,
                 MainPath = text.BasePath,
-                BasePath = english ? ProfileSite.PathEn : ProfileSite.PathSv,
-                OtherLangPath = english ? ProfileSite.PathSv : ProfileSite.PathEn,
+                BasePath = english ? site.PathEn : site.PathSv,
+                OtherLangPath = english ? site.PathSv : site.PathEn,
             };
         }
 

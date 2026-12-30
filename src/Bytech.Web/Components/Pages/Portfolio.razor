@@ -1,0 +1,228 @@
+@page "/portfolio"
+@page "/en/portfolio"
+
+@* The technical portfolio, the start page of portfolio.bytech.se. See Content/SubSite.cs. *@
+
+<PageTitle>@P.PageTitle</PageTitle>
+
+<HeadContent>
+    <link rel="stylesheet" href="@Assets["portfolio.css"]" />
+    <meta name="description" content="@P.MetaDescription" />
+    <link rel="canonical" href="@PageUrl" />
+    <link rel="alternate" hreflang="sv" href="@($"{SubSite.Portfolio.Url}/")" />
+    <link rel="alternate" hreflang="en" href="@($"{SubSite.Portfolio.Url}/en")" />
+    <link rel="alternate" hreflang="x-default" href="@($"{SubSite.Portfolio.Url}/")" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bytech" />
+    <meta property="og:title" content="@P.PageTitle" />
+    <meta property="og:description" content="@P.MetaDescription" />
+    <meta property="og:url" content="@PageUrl" />
+    <meta property="og:locale" content="@(T.IsEnglish ? "en_GB" : "sv_SE")" />
+    <meta property="og:locale:alternate" content="@(T.IsEnglish ? "sv_SE" : "en_GB")" />
+    <meta property="og:image" content="@($"{StructuredData.SiteUrl}{T.ShareImagePath}")" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@T.PageTitle" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content="Benny Truong" />
+    @((MarkupString)$"<script type=\"application/ld+json\">{StructuredData.ForPortfolio(T, P)}</script>")
+</HeadContent>
+
+<section class="hero portfolio-hero">
+    <div class="container">
+        <h1>@P.HeroTitle</h1>
+        <p class="hero-lead">@P.HeroLead</p>
+
+        @* Radio buttons rather than script: portfolio.css shows the map and the steps of the chosen one. *@
+        <fieldset class="picker trace-picker">
+            <legend>@P.TraceLabel</legend>
+            @foreach (var trace in P.Traces)
+            {
+                <input type="radio" name="trace" id="@($"trace-{trace.Id}")" checked="@(trace == P.Traces[0])" />
+                <label for="@($"trace-{trace.Id}")">@trace.Label</label>
+            }
+        </fieldset>
+
+        <div class="platform">
+            @PlatformMap.Svg(P.Map)
+
+            <div>
+                @foreach (var trace in P.Traces)
+                {
+                    <ol class="@($"steps {trace.Id}")">
+                        @foreach (var step in trace.Steps)
+                        {
+                            <li>
+                                <strong>@step.Title</strong>
+                                @step.Text
+                            </li>
+                        }
+                    </ol>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-head">
+            <h2>@P.ProjectsHeading</h2>
+        </div>
+
+        <article class="project">
+            <div>
+                <h3>@P.ReleaseHeading</h3>
+                @foreach (var paragraph in P.ReleaseParagraphs)
+                {
+                    <p>@paragraph</p>
+                }
+                <button class="text-link" type="button" popovertarget="code">@P.ReleaseLink</button>
+            </div>
+            <figure class="code-sample">
+                <figcaption>@P.ReleaseCaption</figcaption>
+                <pre tabindex="0">@PipelineCode.Highlight(PipelineCode.Promotion)</pre>
+            </figure>
+        </article>
+
+        <article class="project">
+            <div>
+                <h3>@P.BookingHeading</h3>
+                @foreach (var paragraph in P.BookingParagraphs)
+                {
+                    <p>@paragraph</p>
+                }
+                <a class="text-link" href="@PortfolioText.BookingUrl" target="_blank" rel="noopener noreferrer">@P.BookingLink</a>
+            </div>
+            <figure class="project-image">
+                <img src="@Assets["img/portfolio/booking.webp"]" alt="@P.BookingImageAlt" width="900" height="645" loading="lazy" />
+                <figcaption>@P.BookingCaption</figcaption>
+            </figure>
+        </article>
+
+        <article class="project">
+            <div>
+                <h3>@P.SecurityHeading</h3>
+                <p class="project-lead">@P.SecurityLead</p>
+                @foreach (var paragraph in P.SecurityParagraphs)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+            <table class="firewall">
+                <caption>@P.FirewallCaption</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@P.FirewallFrom</th>
+                        <th scope="col">@P.FirewallTo</th>
+                        <th scope="col">@P.FirewallRuleLabel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rule in P.FirewallRules)
+                    {
+                        <tr>
+                            <td>@rule.From</td>
+                            <td>@rule.To</td>
+                            <td><span class="@(rule.Allowed ? "allowed" : "blocked")">@rule.Rule</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </article>
+
+        <article class="project">
+            <div>
+                <h3>@P.BackupHeading</h3>
+                @foreach (var paragraph in P.BackupParagraphs)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+            <ul class="backup-rules">
+                @foreach (var rule in P.BackupRules)
+                {
+                    <li>
+                        <span class="backup-count">@rule.Count</span>
+                        <div>
+                            <strong>@rule.Title</strong>
+                            <p>@rule.Text</p>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="section section-tint" id="tools">
+    <div class="container">
+        <div class="section-head">
+            <h2>@P.ToolsHeading</h2>
+        </div>
+
+        <div class="tool-groups">
+            @foreach (var group in P.ToolGroups)
+            {
+                <div>
+                    <h3>@group.Title</h3>
+                    <ul>
+                        @foreach (var tool in group.Tools)
+                        {
+                            <li>@tool</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="container">
+        <h2>@P.ContactHeading</h2>
+        <p>@P.ContactLead</p>
+        <div class="contact-actions">
+            <a class="button button-primary" href="@SiteText.LinkedInUrl" target="_blank" rel="noopener noreferrer">
+                <Icon Name="linkedin" /> @P.ContactCta
+            </a>
+            <a class="button button-quiet" href="@T.MainAnchor("recommendations")">@P.RecommendationsCta</a>
+            <button class="button button-quiet" type="button" popovertarget="code">@P.CodeCta</button>
+        </div>
+    </div>
+</section>
+
+@* Opened by the buttons above, without script. A copy of the code, so that nobody is sent to the repository. *@
+<div class="code-window" id="code" popover="auto" role="dialog" aria-labelledby="code-heading">
+    <div class="code-window-head">
+        <div>
+            <h2 id="code-heading">@P.CodeHeading</h2>
+            <p>@P.CodeNote</p>
+        </div>
+        <button class="code-window-close" type="button" popovertarget="code" popovertargetaction="hide" autofocus>@P.CodeClose</button>
+    </div>
+
+    <fieldset class="picker code-picker">
+        <legend>@P.CodeFilesLabel</legend>
+        @foreach (var file in PipelineCode.Files)
+        {
+            <input type="radio" name="code-file" id="@($"code-{file.Id}")" checked="@(file == PipelineCode.Files[0])" />
+            <label for="@($"code-{file.Id}")">@file.Title</label>
+        }
+    </fieldset>
+
+    @foreach (var file in PipelineCode.Files)
+    {
+        <div class="@($"code-file {file.Id}")">
+            <p>@file.Path</p>
+            <pre tabindex="0">@PipelineCode.Highlight(file.Code)</pre>
+        </div>
+    }
+</div>
+
+@code {
+    [CascadingParameter] public required SiteText T { get; set; }
+
+    private PortfolioText P => PortfolioText.For(T);
+    private string PageUrl => SubSite.Portfolio.Url + (T.IsEnglish ? "/en" : "/");
+}

@@ -126,7 +126,7 @@ public static class StructuredData
     /// </summary>
     public static string ForProfile(SiteText t, ProfileText p)
     {
-        var pageUrl = ProfileSite.Url + (t.IsEnglish ? "/en" : "/");
+        var pageUrl = SubSite.Profile.Url + (t.IsEnglish ? "/en" : "/");
 
         var company = new Dictionary<string, object>
         {
@@ -143,8 +143,8 @@ public static class StructuredData
             ["name"] = "Benny Truong",
             ["jobTitle"] = p.HeroRole,
             ["description"] = p.MetaDescription,
-            ["image"] = ProfileSite.Url + "/img/profile/benny-truong.jpg",
-            ["url"] = ProfileSite.Url + "/",
+            ["image"] = SubSite.Profile.Url + "/img/profile/benny-truong.jpg",
+            ["url"] = SubSite.Profile.Url + "/",
             ["sameAs"] = new[] { SiteText.LinkedInUrl },
             ["worksFor"] = Ref(CompanyId),
             ["knowsAbout"] = p.SkillGroups.SelectMany(group => group.Skills).ToArray(),
@@ -166,6 +166,38 @@ public static class StructuredData
         {
             ["@context"] = "https://schema.org",
             ["@graph"] = new object[] { company, person, page },
+        });
+    }
+
+    /// <summary>The JSON-LD document for the portfolio, tied to the same person and company as the other pages.</summary>
+    public static string ForPortfolio(SiteText t, PortfolioText p)
+    {
+        var pageUrl = SubSite.Portfolio.Url + (t.IsEnglish ? "/en" : "/");
+
+        var person = new Dictionary<string, object>
+        {
+            ["@type"] = "Person",
+            ["@id"] = PersonId,
+            ["name"] = "Benny Truong",
+            ["url"] = SubSite.Profile.Url + "/",
+            ["sameAs"] = new[] { SiteText.LinkedInUrl },
+        };
+
+        var page = new Dictionary<string, object>
+        {
+            ["@type"] = "WebPage",
+            ["@id"] = pageUrl + "#page",
+            ["url"] = pageUrl,
+            ["name"] = p.PageTitle,
+            ["description"] = p.MetaDescription,
+            ["inLanguage"] = t.Lang,
+            ["about"] = Ref(PersonId),
+        };
+
+        return Serialize(new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[] { person, page },
         });
     }
 

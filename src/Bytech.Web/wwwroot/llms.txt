@@ -29,6 +29,8 @@ Toptracer, Topgolf, Mycronic, X Shore, Kvadrat, Alten, Scania, Traton, Assa Ablo
 - [Bytech – English](https://bytech.se/en): the full site in English.
 - [Benny Truong, konsultprofil – svenska](https://benny.bytech.se/): experience, skills and education in Swedish (default language).
 - [Benny Truong, consultant profile – English](https://benny.bytech.se/en): the same profile in English.
+- [Portfolio – svenska](https://portfolio.bytech.se/): self-hosted platform, projects and tools in Swedish (default language).
+- [Portfolio – English](https://portfolio.bytech.se/en): the same portfolio in English.
 
 ## Contact
 

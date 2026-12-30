@@ -28,10 +28,13 @@
 @code {
     [CascadingParameter] public required SiteText T { get; set; }
 
-    private IReadOnlyList<(string Id, string Label)> Links => T.IsProfile
-        ? ProfileLinks(ProfileText.For(T))
+    private IReadOnlyList<(string Id, string Label)> Links => T.Site == SubSite.Profile ? ProfileLinks(ProfileText.For(T))
+        : T.Site == SubSite.Portfolio ? PortfolioLinks(PortfolioText.For(T))
         : [("expertise", T.NavExpertise), ("about", T.NavAbout), ("experience", T.NavExperience), ("contact", T.NavContact)];
 
     private static IReadOnlyList<(string Id, string Label)> ProfileLinks(ProfileText p) =>
         [("profile", p.NavProfile), ("experience", p.NavExperience), ("skills", p.NavSkills), ("education", p.NavEducation), ("contact", p.NavContact)];
+
+    private static IReadOnlyList<(string Id, string Label)> PortfolioLinks(PortfolioText p) =>
+        [("projects", p.NavProjects), ("tools", p.NavTools), ("contact", p.NavContact)];
 }
