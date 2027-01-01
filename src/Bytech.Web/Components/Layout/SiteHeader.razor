@@ -1,20 +1,33 @@
-<header class="w site-header">
-    <a class="brand" href="@T.SitePath(null)">
-        <img src="@Assets["img/bytech-logo-white.png"]" alt="Bytech" width="199" height="61" />
-    </a>
+@* Stays at the top while the page scrolls (app.css). The second row links to the sections of
+   the page; site.js marks the one in view. *@
+<header class="site-header" data-site-header>
+    <div class="w header-row">
+        <a class="brand" href="@T.SitePath(null)">
+            <img src="@Assets["img/bytech-logo-white.png"]" alt="Bytech" width="199" height="61" />
+        </a>
 
-    <nav class="sw site-nav" aria-label="@(T.IsEnglish ? "Sites" : "Webbplatser")">
-        @foreach (var (site, label) in Sites)
-        {
-            var current = site == T.Site;
-            <a class="@(current ? "nv cur" : "nv")" href="@T.SitePath(site)" aria-current="@(current ? "page" : null)">@label</a>
-        }
-    </nav>
+        <nav class="sw site-nav" aria-label="@(T.IsEnglish ? "Sites" : "Webbplatser")">
+            @foreach (var (site, label) in Sites)
+            {
+                var current = site == T.Site;
+                <a class="@(current ? "nv cur" : "nv")" href="@T.SitePath(site)" aria-current="@(current ? "page" : null)">@label</a>
+            }
+        </nav>
 
-    <div class="header-actions">
-        <LanguageToggle />
-        <a class="btn by header-cta" href="@T.Anchor("contact")">@(T.IsEnglish ? "Get in touch" : "Ta kontakt")</a>
+        <div class="header-actions">
+            <LanguageToggle />
+            <a class="btn by header-cta" href="@T.Anchor("contact")">@(T.IsEnglish ? "Get in touch" : "Ta kontakt")</a>
+        </div>
     </div>
+
+    <nav class="subnav" aria-label="@(T.IsEnglish ? "On this page" : "På den här sidan")">
+        <div class="w subnav-row">
+            @foreach (var (id, label) in Sections)
+            {
+                <a href="@T.Anchor(id)" data-section-link>@label</a>
+            }
+        </div>
+    </nav>
 </header>
 
 @code {
@@ -23,4 +36,17 @@
     private IReadOnlyList<(SubSite? Site, string Label)> Sites => T.IsEnglish
         ? [(null, "Company"), (SubSite.Profile, "Consultant profile"), (SubSite.Portfolio, "Portfolio")]
         : [(null, "Företaget"), (SubSite.Profile, "Konsultprofil"), (SubSite.Portfolio, "Portfolio")];
+
+    // The ids are the same in both languages, so links to a section work from either.
+    private IReadOnlyList<(string Id, string Label)> Sections => T.Site == SubSite.Profile
+        ? T.IsEnglish
+            ? [("profile", "About me"), ("experience", "Experience"), ("skills", "Skills"), ("education", "Education"), ("contact", "Contact")]
+            : [("profile", "Om mig"), ("experience", "Erfarenhet"), ("skills", "Kompetens"), ("education", "Utbildning"), ("contact", "Kontakt")]
+        : T.Site == SubSite.Portfolio
+        ? T.IsEnglish
+            ? [("platform", "Platform"), ("projects", "Projects"), ("hardware", "Infrastructure"), ("tools", "Technology"), ("contact", "Contact")]
+            : [("platform", "Plattformen"), ("projects", "Projekt"), ("hardware", "IT-infrastruktur"), ("tools", "Tekniken"), ("contact", "Kontakt")]
+        : T.IsEnglish
+            ? [("approach", "How I work"), ("expertise", "Expertise"), ("experience", "Past assignments"), ("recommendations", "Recommendations"), ("contact", "Contact")]
+            : [("approach", "Arbetssätt"), ("expertise", "Kompetens"), ("experience", "Tidigare uppdrag"), ("recommendations", "Rekommendationer"), ("contact", "Kontakt")];
 }

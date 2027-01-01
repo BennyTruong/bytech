@@ -43,13 +43,6 @@
         // Storage can be blocked; the page then simply starts at the top.
     }
 
-    const setMenuOpen = (open) => {
-        const header = document.querySelector('[data-site-header]');
-        if (!header) return;
-        header.toggleAttribute('data-open', open);
-        header.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', String(open));
-    };
-
     document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
@@ -64,20 +57,53 @@
             } catch {
                 // See above.
             }
-            return;
         }
-
-        if (target.closest('[data-menu-toggle]')) {
-            const header = document.querySelector('[data-site-header]');
-            setMenuOpen(!header?.hasAttribute('data-open'));
-            return;
-        }
-
-        // Any other click (a menu link, or outside the menu) closes it.
-        setMenuOpen(false);
     });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') setMenuOpen(false);
-    });
+    // The sticky header: see-through at the very top, solid once the page has scrolled. Its
+    // height goes to --head-h, which app.css uses so that a jump to a section is not hidden.
+    const header = document.querySelector('[data-site-header]');
+    if (!header) return;
+
+    const links = [...header.querySelectorAll('[data-section-link]')];
+    const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+    const row = header.querySelector('.subnav-row');
+    let marked = null;
+
+    // The section in view is the last one whose top has passed just below the header; at the
+    // very end of the page it is the last one, which may be too short to get that far.
+    const markSection = () => {
+        const line = header.offsetHeight + 80;
+        let index = -1;
+        sections.forEach((section, i) => {
+            if (section && section.getBoundingClientRect().top <= line) index = i;
+        });
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atEnd && sections.length > 0) index = sections.length - 1;
+
+        const link = links[index] ?? null;
+        if (link === marked) return;
+        marked?.removeAttribute('aria-current');
+        link?.setAttribute('aria-current', 'location');
+        marked = link;
+
+        // On a narrow screen the row scrolls sideways; keep the marked link in sight.
+        if (link && row && row.scrollWidth > row.clientWidth) {
+            row.scrollTo({ left: link.offsetLeft - row.offsetLeft - 20, behavior: 'smooth' });
+        }
+    };
+
+    const update = () => {
+        header.toggleAttribute('data-top', window.scrollY < 8);
+        markSection();
+    };
+
+    const measure = () => {
+        document.documentElement.style.setProperty('--head-h', `${header.offsetHeight}px`);
+    };
+
+    measure();
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', () => { measure(); update(); });
 })();
