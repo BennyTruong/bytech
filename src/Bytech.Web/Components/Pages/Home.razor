@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 @page "/en"
 
 <PageTitle>@T.PageTitle</PageTitle>
@@ -25,164 +25,269 @@
     @((MarkupString)$"<script type=\"application/ld+json\">{StructuredData.For(T)}</script>")
 </HeadContent>
 
-<section class="hero">
-    <div class="container hero-inner">
-        <p class="eyebrow">@T.HeroEyebrow</p>
-        <h1>
-            @T.HeroTitle
-            <span class="hero-accent">@T.HeroTitleAccent</span>
-        </h1>
-        <p class="hero-lead">@T.HeroLead</p>
-        <a class="button button-glass" href="@T.Anchor("contact")">
-            @T.HeroCta <Icon Name="arrow" />
-        </a>
-    </div>
+<div class="w" style="padding-top: clamp(44px, 6.5vw, 96px); padding-bottom: clamp(64px, 8vw, 112px)">
 
-    <div class="container">
-        <ul class="hero-areas">
-            @foreach (var area in T.Areas)
-            {
-                <li><a href="@T.Anchor(area.Id)">@area.Title</a></li>
-            }
-        </ul>
-    </div>
-</section>
+<h1 style="margin-top: 22px; font-size: clamp(46px, 7.6vw, 116px); line-height: 0.95; font-weight: 750; letter-spacing: -0.04em">@(L("Tekniskt ledarskap, från idé till drift.", "Technical leadership, from idea to operations."))</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 44px 72px; margin-top: clamp(40px, 5vw, 72px)">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 36px">
+<p style="margin: 0; max-width: 29em; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: #C9D4EA">@(L("Jag heter Benny Truong och är teknikkonsult i Stockholm. Jag tar uppdrag som systemarkitekt, teknisk projektledare och R&D-chef inom mjukvara, IT-infrastruktur, data och AI.", "I'm Benny Truong, a technology consultant in Stockholm. I take assignments as a systems architect, technical project manager and R&D manager in software, IT infrastructure, data and AI."))</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn by" href="@T.Anchor("contact")">@(L("Ta kontakt", "Get in touch"))</a>
+<a class="btn bo" href="@T.SitePath(SubSite.Profile)">@(L("Se konsultprofilen", "See the consultant profile"))</a>
+</div>
+</div>
+<div style="flex: 1.15 1 460px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px 36px">
+<img src="@Assets["img/profile/benny-truong-960.webp"]" srcset="@Assets["img/profile/benny-truong-480.webp"] 480w, @Assets["img/profile/benny-truong-960.webp"] 960w" sizes="(max-width: 700px) 90vw, 420px" alt="@(L("Porträtt av Benny Truong", "Portrait of Benny Truong"))" style="flex: 1 1 200px; min-width: 0; width: 200px; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block" />
+<div style="flex: 1.2 1 240px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end">
+<div style="padding: 18px 0; border-top: 1px solid #2A3B66">
+<p style="margin: 0; font-size: 46px; line-height: 1; font-weight: 750; letter-spacing: -0.035em; font-stretch: 92%">@(L("13+ år", "13+ years"))</p>
+<p style="margin: 6px 0 0; font-size: 16px; color: #B4C1DB">@(L("inom mjukvara, data och IT, sedan 2013", "in software, data and IT, since 2013"))</p>
+</div>
+<div style="padding: 18px 0; border-top: 1px solid #2A3B66">
+<p style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 650">@(L("Utvecklare, arkitekt och chef", "Developer, architect and manager"))</p>
+<p style="margin: 4px 0 0; font-size: 16px; color: #B4C1DB">@(L("Jag har haft alla tre rollerna.", "I have held all three roles."))</p>
+</div>
+<div style="padding: 18px 0 0; border-top: 1px solid #2A3B66">
+<p style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 650">@(L("Civilingenjör, KTH", "MSc in Engineering, KTH"))</p>
+<p style="margin: 4px 0 0; font-size: 16px; color: #B4C1DB">@(L("Masterexamen Software Engineering", "Master's degree in Software Engineering"))</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 
-<section class="section" id="expertise">
-    <div class="container">
-        <div class="section-head">
-            <h2>@T.ExpertiseHeading</h2>
-            <p>@T.ExpertiseLead</p>
-        </div>
+<div style="background: #111C36">
+<div class="w" style="padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 112px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 56px">
+<h2 style="flex: 1 1 420px; min-width: 0; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; font-weight: 720; letter-spacing: -0.035em">@(L("Från idé till drift, steg för steg", "From idea to operations, step by step"))</h2>
+<p style="flex: 0 1 25em; min-width: 0; margin: 0; font-size: 19px; color: #B4C1DB">@(L("Jag kan komma in var som helst på vägen, och har själv arbetat i alla fem stegen.", "I can join anywhere along the way, and I have worked in all five steps myself."))</p>
+</div>
+<ol style="list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 44px 0">
+<li style="position: relative; padding: 30px 28px 0 0; border-top: 2px solid #2A3B66">
+<span aria-hidden="true" style="position: absolute; left: 0; top: -10px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: #111C36; border: 3px solid #8DBDF5"></span>
+<p style="margin: 0; font-size: 15.5px; font-weight: 600; color: #8DBDF5">@(L("Steg 1", "Step 1"))</p>
+<h3 style="margin-top: 6px; font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Idé och behov", "Idea and needs"))</h3>
+<p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: #B4C1DB">@(L("Vi reder ut vad som faktiskt ska lösas, och för vem.", "We work out what actually needs solving, and for whom."))</p>
+</li>
+<li style="position: relative; padding: 30px 28px 0 0; border-top: 2px solid #2A3B66">
+<span aria-hidden="true" style="position: absolute; left: 0; top: -10px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: #111C36; border: 3px solid #8DBDF5"></span>
+<p style="margin: 0; font-size: 15.5px; font-weight: 600; color: #8DBDF5">@(L("Steg 2", "Step 2"))</p>
+<h3 style="margin-top: 6px; font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Krav och arkitektur", "Requirements and architecture"))</h3>
+<p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: #B4C1DB">@(L("Behoven blir krav, gränssnitt och en systemlösning.", "Needs become requirements, interfaces and a system design."))</p>
+</li>
+<li style="position: relative; padding: 30px 28px 0 0; border-top: 2px solid #2A3B66">
+<span aria-hidden="true" style="position: absolute; left: 0; top: -10px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: #111C36; border: 3px solid #8DBDF5"></span>
+<p style="margin: 0; font-size: 15.5px; font-weight: 600; color: #8DBDF5">@(L("Steg 3", "Step 3"))</p>
+<h3 style="margin-top: 6px; font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Team och plan", "Team and plan"))</h3>
+<p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: #B4C1DB">@(L("Rätt personer, en roadmap och tydliga prioriteringar.", "The right people, a roadmap and clear priorities."))</p>
+</li>
+<li style="position: relative; padding: 30px 28px 0 0; border-top: 2px solid #2A3B66">
+<span aria-hidden="true" style="position: absolute; left: 0; top: -10px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: #111C36; border: 3px solid #8DBDF5"></span>
+<p style="margin: 0; font-size: 15.5px; font-weight: 600; color: #8DBDF5">@(L("Steg 4", "Step 4"))</p>
+<h3 style="margin-top: 6px; font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Bygge och test", "Build and test"))</h3>
+<p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: #B4C1DB">@(L("Utveckling med CI/CD och krav som går att verifiera.", "Development with CI/CD and requirements that can be verified."))</p>
+</li>
+<li style="position: relative; padding: 30px 0 0 0; border-top: 2px solid #FFC64A">
+<span aria-hidden="true" style="position: absolute; left: 0; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: #FFC64A"></span>
+<p style="margin: 0; font-size: 15.5px; font-weight: 600; color: #FFC64A">@(L("Steg 5", "Step 5"))</p>
+<h3 style="margin-top: 6px; font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Drift", "Operations"))</h3>
+<p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: #B4C1DB">@(L("Övervakning, backup, säkerhet och rollback från dag ett.", "Monitoring, backup, security and rollback from day one."))</p>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 40px; margin-top: clamp(64px, 7vw, 96px); padding-top: 30px; border-top: 1px solid #2A3B66">
+<p style="margin: 0; font-size: 16px; color: #B4C1DB">@(L("Erfarenhet från", "Experience from"))</p>
+<ul style="flex: 1 1 600px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(130px, 40%), 1fr)); gap: 4px 44px; align-items: center">
+<li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/toptracer.png"]" alt="Toptracer" width="420" height="53" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/topgolf.svg"]" alt="Topgolf" width="360" height="52" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/traton.svg"]" alt="Traton" width="648" height="110" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/mycronic.svg"]" alt="Mycronic" width="223" height="32" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/x-shore.png"]" alt="X Shore" width="640" height="128" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg kt" src="@Assets["img/clients/alten-on-dark.svg"]" alt="Alten" width="165" height="36" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/scania.svg"]" alt="Scania" width="567" height="94" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/volvo.svg"]" alt="Volvo" width="800" height="110" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/assa-abloy.svg"]" alt="Assa Abloy" width="189" height="28" /></li><li style="display: flex; align-items: center; height: 72px"><img class="lg" src="@Assets["img/clients/kvadrat.svg"]" alt="Kvadrat" width="214" height="40" /></li>
+</ul>
+</div>
+</div>
+</div>
 
-        <ul class="area-grid">
-            @foreach (var area in T.Areas)
-            {
-                <li class="area-card" id="@area.Id">
-                    <h3>@area.Title</h3>
-                    <p class="area-text">@area.Text</p>
-                    <ul class="area-tags">
-                        @foreach (var keyword in area.Keywords.Split('·', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-                        {
-                            <li>@keyword</li>
-                        }
-                    </ul>
-                </li>
-            }
-        </ul>
-    </div>
-</section>
+<div id="expertise" style="background: #EEF3FB; color: #0D1528">
+<div class="w" style="padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 56px">
+<h2 style="flex: 1 1 420px; min-width: 0; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; font-weight: 720; letter-spacing: -0.035em">@(L("Det här hjälper jag till med", "What I help with"))</h2>
+<p style="flex: 0 1 22em; min-width: 0; margin: 0; font-size: 19px; color: #3A4868">@(L("Fyra områden. Välj ett, eller låt mig hålla ihop flera.", "Four areas. Pick one, or let me tie several together."))</p>
+</div>
 
-<section class="section section-tint" id="about">
-    <div class="container row">
-        <h2 class="eyebrow">@T.AboutHeading</h2>
-        <div class="row-body">
-            <p class="about-statement">@T.AboutStatement</p>
-            @foreach (var paragraph in T.AboutParagraphs)
-            {
-                <p class="about-text">@paragraph</p>
-            }
-        </div>
-    </div>
-</section>
+<div style="margin-top: 56px">
 
-<section class="section" id="experience">
-    <div class="container">
-        <div class="section-head">
-            <h2>@T.ExperienceHeading</h2>
-            <p>@T.ExperienceLead</p>
-        </div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px 56px; padding: 40px 0; border-top: 2px solid #0D1528">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><circle cx="9.5" cy="8" r="3.5"></circle><path d="M3 19.5v-1A4.5 4.5 0 0 1 7.5 14h4a4.5 4.5 0 0 1 4.5 4.5v1"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M21 19.5v-1a4.5 4.5 0 0 0-3-4.2"></path></svg>
+<h3 style="font-size: clamp(27px, 2.5vw, 36px); line-height: 1.08; font-weight: 720; letter-spacing: -0.03em">@(L("Tekniskt ledarskap", "Technical leadership"))</h3>
+</div>
+<div>
+<p style="margin: 0; font-size: 18px; color: #26334F">@(L("Jag leder team och projekt, och driver beslut mellan utveckling, drift, produktledning och leverantörer.", "I lead teams and projects, and drive decisions between development, operations, product management and suppliers."))</p>
+<ul class="li" style="margin-top: 18px; font-size: 17px; font-weight: 550">
+<li>@(L("R&D- eller utvecklingschef", "R&D or engineering manager"))</li>
+<li>@(L("Teknisk projektledare", "Technical project manager"))</li>
+<li>@(L("Produktägare för ett plattformsteam", "Product owner for a platform team"))</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px"><span class="tg">Scrum</span><span class="tg">SAFe</span><span class="tg">@(L("Kravställning", "Requirements"))</span><span class="tg">IT governance</span></div>
+</div>
 
-        <ul class="rows">
-            @foreach (var role in T.Roles)
-            {
-                <li class="row role">
-                    <div>
-                        <h3>@role.Role</h3>
-                        <p class="role-period">@role.Period</p>
-                    </div>
-                    <p class="row-body">@role.Text</p>
-                </li>
-            }
-        </ul>
-    </div>
-</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px 56px; padding: 40px 0; border-top: 1px solid #B9C7DE">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"></path><path d="m3 12 9 4.5 9-4.5"></path><path d="m3 16.5 9 4.5 9-4.5"></path></svg>
+<h3 style="font-size: clamp(27px, 2.5vw, 36px); line-height: 1.08; font-weight: 720; letter-spacing: -0.03em">@(L("Arkitektur och mjukvara", "Architecture and software"))</h3>
+</div>
+<div>
+<p style="margin: 0; font-size: 18px; color: #26334F">@(L("Jag gör behov till krav, gränssnitt och en lösning som går att testa och förvalta.", "I turn needs into requirements, interfaces and a solution that can be tested and maintained."))</p>
+<ul class="li" style="margin-top: 18px; font-size: 17px; font-weight: 550">
+<li>@(L("Systemarkitekt i produktutveckling", "Systems architect in product development"))</li>
+<li>@(L("Kravspecifikation med verifieringsmetoder", "Requirements specification with verification methods"))</li>
+<li>@(L("Förstudie och systemkoncept", "Pre-study and system concept"))</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px"><span class="tg">C</span><span class="tg">Python</span><span class="tg">.NET</span><span class="tg">CAN</span><span class="tg">AUTOSAR</span><span class="tg">ISO 26262</span></div>
+</div>
 
-<section class="section clients" id="clients" aria-labelledby="clients-heading">
-    <div class="container">
-        <h2 id="clients-heading">@T.ClientsHeading</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px 56px; padding: 40px 0; border-top: 1px solid #B9C7DE">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><rect x="3" y="4" width="18" height="7" rx="2.5"></rect><rect x="3" y="13" width="18" height="7" rx="2.5"></rect><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"></path></svg>
+<h3 style="font-size: clamp(27px, 2.5vw, 36px); line-height: 1.08; font-weight: 720; letter-spacing: -0.03em">@(L("IT-infrastruktur och plattform", "IT infrastructure and platform"))</h3>
+</div>
+<div>
+<p style="margin: 0; font-size: 18px; color: #26334F">@(L("Jag bygger och kvalitetssäkrar plattformar, i Azure och på egna servrar, från rack till drift.", "I build and qualify platforms, in Azure and on own servers, from rack to operations."))</p>
+<ul class="li" style="margin-top: 18px; font-size: 17px; font-weight: 550">
+<li>@(L("Utvecklarplattform med CI/CD och rollback", "Developer platform with CI/CD and rollback"))</li>
+<li>@(L("Kvalificering och prestandatest av servrar", "Qualification and performance testing of servers"))</li>
+<li>@(L("Segmentering, backup och säkerhet", "Segmentation, backup and security"))</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px"><span class="tg">Kubernetes</span><span class="tg">Docker</span><span class="tg">Terraform</span><span class="tg">Azure</span><span class="tg">GitHub Actions</span><span class="tg">Linux</span></div>
+</div>
 
-        <ul class="client-logos">
-            @foreach (var client in SiteText.Clients)
-            {
-                <li>
-                    <img class="@(client.KeepTones ? "client-logo keep-tones" : "client-logo")"
-                         src="@Assets[$"img/clients/{client.File}"]" alt="@client.Name"
-                         width="@client.Width" height="@client.Height" loading="lazy" />
-                </li>
-            }
-        </ul>
-    </div>
-</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px 56px; padding: 40px 0; border-top: 1px solid #B9C7DE; border-bottom: 1px solid #B9C7DE">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect><path d="M10 2.5v4M14 2.5v4M10 17.5v4M14 17.5v4M2.5 10h4M2.5 14h4M17.5 10h4M17.5 14h4"></path></svg>
+<h3 style="font-size: clamp(27px, 2.5vw, 36px); line-height: 1.08; font-weight: 720; letter-spacing: -0.03em">@(L("Data och AI", "Data and AI"))</h3>
+</div>
+<div>
+<p style="margin: 0; font-size: 18px; color: #26334F">@(L("Jag sätter upp dataplattformar och AI-stöd i utvecklingen, med kontrollpunkter och godkännanden så att resultatet går att lita på.", "I set up data platforms and AI support in development, with checkpoints and approvals so the results can be trusted."))</p>
+<ul class="li" style="margin-top: 18px; font-size: 17px; font-weight: 550">
+<li>@(L("Dataplattform och datastyrning", "Data platform and data governance"))</li>
+<li>@(L("AI-assisterad utveckling med godkännanden", "AI-assisted development with approvals"))</li>
+<li>@(L("Språkmodeller på egen hårdvara", "Language models on own hardware"))</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px"><span class="tg">Kafka</span><span class="tg">Dashboards</span><span class="tg">Claude Code</span><span class="tg">Ollama</span><span class="tg">GPU</span></div>
+</div>
 
-<section class="section recommendations" id="recommendations" aria-labelledby="recommendations-heading">
-    <div class="container">
-        <div class="section-head">
-            <h2 id="recommendations-heading">@T.RecommendationsHeading</h2>
-            <p>@T.RecommendationsLead</p>
-        </div>
+</div>
 
-        <ul class="quotes">
-            @foreach (var quote in T.Recommendations)
-            {
-                <li>
-                    <figure class="quote">
-                        <blockquote class="quote-body">
-                            @foreach (var (isList, lines) in quote.Blocks())
-                            {
-                                if (isList)
-                                {
-                                    <ul class="quote-list">
-                                        @foreach (var line in lines)
-                                        {
-                                            <li>@line</li>
-                                        }
-                                    </ul>
-                                }
-                                else
-                                {
-                                    foreach (var line in lines)
-                                    {
-                                        <p>@line</p>
-                                    }
-                                }
-                            }
-                        </blockquote>
+<h2 style="margin-top: clamp(72px, 8vw, 112px); font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 720; letter-spacing: -0.03em">@(L("Tre sätt att jobba ihop", "Three ways to work together"))</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px 48px; margin-top: 40px">
+<div style="padding-top: 22px; border-top: 4px solid #0D1528">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Ledarroller (Tech Lead / Chef)", "Leadership roles (Tech Lead / Manager)"))</h3>
+<p style="margin: 10px 0 0; font-size: 17.5px; color: #26334F">@(L("Jag tar över ansvaret för team, leverans och prioriteringar.", "I take over responsibility for the team, delivery and priorities."))</p>
+</div>
+<div style="padding-top: 22px; border-top: 4px solid #0D1528">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Arkitekt eller specialist i teamet", "Architect or specialist in the team"))</h3>
+<p style="margin: 10px 0 0; font-size: 17.5px; color: #26334F">@(L("Jag går in i ett befintligt team och tar ansvar för arkitekturen, kraven eller plattformen.", "I join an existing team and take responsibility for the architecture, the requirements or the platform."))</p>
+</div>
+<div style="padding-top: 22px; border-top: 4px solid #0D1528">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">@(L("Specificerad leverans", "Defined delivery"))</h3>
+<p style="margin: 10px 0 0; font-size: 17.5px; color: #26334F">@(L("En förstudie, en kravspecifikation eller en plattform som lämnas över med dokumentation.", "A pre-study, a requirements specification or a platform handed over with documentation."))</p>
+</div>
+</div>
+</div>
+</div>
 
-                        <figcaption class="quote-by">
-                            <span class="quote-initials" aria-hidden="true">@quote.Initials</span>
-                            <span>
-                                <span class="quote-name">@quote.Name</span>
-                                <span class="quote-title">@quote.Title</span>
-                            </span>
-                        </figcaption>
-                    </figure>
-                </li>
-            }
-        </ul>
-    </div>
-</section>
+<div id="experience" class="w" style="padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 56px">
+<h2 style="flex: 1 1 420px; min-width: 0; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; font-weight: 720; letter-spacing: -0.035em">@(L("Exempel på uppdrag", "Selected assignments"))</h2>
+<p style="flex: 0 1 24em; min-width: 0; margin: 0; font-size: 19px; color: #B4C1DB">@(L("Från styrsystem till serverplattformar. Hela listan finns i", "From control systems to server platforms. The full list is in the")) <a href="@T.SitePath(SubSite.Profile)" style="color: #FFFFFF">@(L("konsultprofilen", "consultant profile"))</a>.</p>
+</div>
+<div style="margin-top: 56px; border-bottom: 1px solid #2A3B66">
 
-<section class="section section-tint contact" id="contact">
-    <div class="container">
-        <h2>@T.ContactHeading</h2>
-        <p>@T.ContactLead</p>
-        <a class="button button-primary" href="@SiteText.LinkedInUrl" target="_blank" rel="noopener noreferrer">
-            <Icon Name="linkedin" /> @T.ContactCta
-        </a>
-    </div>
-</section>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 34px 0; border-top: 1px solid #2A3B66">
+<p style="flex: 0 0 210px; margin: 0; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; font-stretch: 92%; font-variant-numeric: tabular-nums; color: #FFC64A">@(L("2026 – nu", "2026 – now"))</p>
+<div style="flex: 1 1 300px; min-width: 0"><h3 style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">@(L("Kvalificering av IT-infrastruktur för kamerabaserad objektspårning i realtid", "Qualification of IT infrastructure for real-time camera-based object tracking"))</h3><p style="margin: 8px 0 0; font-size: 16px; color: #B4C1DB">@(L("Teknisk projektledare", "Technical project manager"))</p></div>
+<p style="flex: 1.25 1 380px; min-width: 0; margin: 0; font-size: 17.5px; color: #C9D4EA">@(L("Ny IT infrastruktur ska vara specificerad, testad och godkänd innan de når kund. Jag tog fram en kvalificeringsprocess i fem faser, byggde en testrigg och skrev kraven utifrån mätdata och behov.", "New IT infrastructure has to be specified, tested and approved before it reaches customers. I created a five-phase qualification process, built a test rig and wrote the requirements from measured data and needs."))</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 34px 0; border-top: 1px solid #2A3B66">
+<p style="flex: 0 0 210px; margin: 0; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; font-stretch: 92%; font-variant-numeric: tabular-nums; color: #8DBDF5">2021 – 2026</p>
+<div style="flex: 1 1 300px; min-width: 0"><h3 style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">@(L("Data- och utvecklarplattformar för tre mjukvaru team", "Data and developer platforms for three software teams"))</h3><p style="margin: 8px 0 0; font-size: 16px; color: #B4C1DB">@(L("R&D-chef, Data och IT-infrastruktur", "R&D Manager, Data and IT Infrastructure"))</p></div>
+<p style="flex: 1.25 1 380px; min-width: 0; margin: 0; font-size: 17.5px; color: #C9D4EA">@(L("Jag byggde upp och ledde teamen bakom plattformar i Azure, DevOps och ledde styrgruppen för IT governance. Utvecklarna blev mer produktiva och plattformarna gick att skala för en växande organisation.", "I built and led the teams behind platforms in Azure and DevOps, and led the steering group for IT governance. Developers became more productive and the platforms could scale with a growing organisation."))</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 34px 0; border-top: 1px solid #2A3B66">
+<p style="flex: 0 0 210px; margin: 0; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; font-stretch: 92%; font-variant-numeric: tabular-nums; color: #8DBDF5">2020 – 2021</p>
+<div style="flex: 1 1 300px; min-width: 0"><h3 style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">@(L("Den första helt eldrivna båtprototypen", "The first fully electric boat prototype"))</h3><p style="margin: 8px 0 0; font-size: 16px; color: #B4C1DB">@(L("Teknisk ledare", "Technical lead"))</p></div>
+<p style="flex: 1.25 1 380px; min-width: 0; margin: 0; font-size: 17.5px; color: #C9D4EA">@(L("Jag ledde systemintegrationen av batteri, elmotor och styrmjukvara. Prototypen blev klar och visades för investerare i Palma.", "I led the system integration of battery, electric motor and control software. The prototype was completed and shown to investors in Palma."))</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 34px 0; border-top: 1px solid #2A3B66">
+<p style="flex: 0 0 210px; margin: 0; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; font-stretch: 92%; font-variant-numeric: tabular-nums; color: #8DBDF5">2019 – 2021</p>
+<div style="flex: 1 1 300px; min-width: 0"><h3 style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">@(L("Chef för ett team mjukvarukonsulter", "Manager of a team of software consultants"))</h3><p style="margin: 8px 0 0; font-size: 16px; color: #B4C1DB">@(L("Konsultchef", "Consultant manager"))</p></div>
+<p style="flex: 1.25 1 380px; min-width: 0; margin: 0; font-size: 17.5px; color: #C9D4EA">@(L("Ledde och coachade seniora konsulter i utvecklingsprojekt för mjukvara och inbyggda system. Hade affärsansvar för ett mjukvaruteam som levererade till IT- och teknikkunder.", "Led and coached senior consultants in software and embedded systems projects. Held business responsibility for a software team delivering to IT and engineering clients."))</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 34px 0; border-top: 1px solid #2A3B66">
+<p style="flex: 0 0 210px; margin: 0; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; font-stretch: 92%; font-variant-numeric: tabular-nums; color: #8DBDF5">2013 – 2019</p>
+<div style="flex: 1 1 300px; min-width: 0"><h3 style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">@(L("Utveckling av algoritmer och mjukvara", "Development of algorithms and software"))</h3><p style="margin: 8px 0 0; font-size: 16px; color: #B4C1DB">@(L("Mjukvaruutvecklare och arkitekt", "Software developer and architect"))</p></div>
+<p style="flex: 1.25 1 380px; min-width: 0; margin: 0; font-size: 17.5px; color: #C9D4EA">@(L("Mjukvaruutveckling av styrsystem och arkitektur för el- och hybridfordon, från arbetsmaskiner till lastbilar på elväg. Resulterade även i en patenterad metod för bromsstyrning.", "Software development of control systems and architecture for electric and hybrid vehicles, from construction equipment to trucks on electric roads. Also resulted in a patented method for brake control."))</p>
+</div>
+
+</div>
+</div>
+
+<div id="recommendations" style="background: #8DBDF5; color: #0D1528">
+<div class="w" style="padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px)">
+<h2 style="font-size: 20px; line-height: 1.3; font-weight: 650; letter-spacing: 0">@(L("Vad andra säger", "What others say"))</h2>
+<figure style="margin: 28px 0 0">
+<blockquote style="margin: 0; max-width: 21em; font-size: clamp(28px, 3.9vw, 56px); line-height: 1.1; font-weight: 680; letter-spacing: -0.03em; font-stretch: 92%; text-wrap: pretty">@(L("”Benny kombinerar ett tydligt och handlingskraftigt ledarskap med en ovanlig helhetsförståelse för teknik, från mjukvara och data till IT-infrastruktur.”", "“Benny combines clear and decisive leadership with an unusually broad understanding of technology, from software and data to IT infrastructure.”"))</blockquote>
+<figcaption style="margin-top: 30px; font-size: 18px"><b style="font-weight: 700">Atahan Tolunay</b><br />Head of Engineering</figcaption>
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px 48px; margin-top: clamp(56px, 6vw, 88px)">
+<figure style="margin: 0; padding-top: 22px; border-top: 2px solid #0D1528">
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.5">@(L("”Benny är inte bara en mycket bra chef, utan också en genuint sympatisk och prestigelös person.”", "“Benny is not only a very good manager, but also a genuinely likeable and unpretentious person.”"))<br />@(L("Det som utmärker Benny är hans öppna sinne, genuina omtanke om människor och förmåga att skapa en arbetsmiljö där andra kan utvecklas och prestera på hög nivå.", "What sets Benny apart is his open mind, genuine care for people and ability to create a workplace where others can grow and perform at a high level."))</blockquote>
+<figcaption style="margin-top: 18px; font-size: 16px"><b style="font-weight: 700">Christian Westlund</b><br />Senior/Lead Software &amp; Systems Engineer</figcaption>
+</figure>
+<figure style="margin: 0; padding-top: 22px; border-top: 2px solid #0D1528">
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.5">@(L("”I vår utveckling av lastbilar för elvägar har Benny utvecklat en helt ny styrenhet som är vital för dessa bilar. Benny har varit mycket noggrann och samtidigt snabb och lösningsinriktad. Vi är mycket nöjda med hans insats.", "“In our development of trucks for electric roads, Benny developed an entirely new control unit that is vital for these vehicles. Benny has been very thorough while also quick and solution-oriented. We are very pleased with his work."))</blockquote>
+<figcaption style="margin-top: 18px; font-size: 16px"><b style="font-weight: 700">Christer Thorén</b><br />Project Leader</figcaption>
+</figure>
+<figure style="margin: 0; padding-top: 22px; border-top: 2px solid #0D1528">
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.5">@(L("”Benny har arbetat som utvecklare inom ramen för ett större utvecklingsprojekt. Detta har inneburit självständig planering och drivning av egna arbetsuppgifter inom området.”", "“Benny has worked as a developer within a larger development project. This has meant independently planning and driving his own tasks within the area.”"))</blockquote>
+<figcaption style="margin-top: 18px; font-size: 16px"><b style="font-weight: 700">Henrik Berghäll</b><br />Head of Electrical Distribution Systems</figcaption>
+</figure>
+</div>
+</div>
+</div>
+
+<div class="w" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px 80px; padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px)">
+<div style="flex: 1.1 1 420px; min-width: 0">
+<h2 style="font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; font-weight: 720; letter-spacing: -0.035em">@(L("Den här sajten körs på en ARM64 server med K3s", "This site runs on an ARM64 server with K3s"))</h2>
+<p style="margin: 24px 0 0; max-width: 29em; font-size: 19px; color: #C9D4EA">@(L("Jag bygger och driftar egna system också. Bytechs webbplatser körs i ett eget Kubernetes-kluster, och varje ändring testas innan den släpps.", "I also build and run my own systems. Bytech's websites run in a Kubernetes cluster of my own, and every change is tested before it is released."))</p>
+<p style="margin: 32px 0 0"><a class="btn bo" href="@T.SitePath(SubSite.Portfolio)">@(L("Se hur det är byggt", "See how it is built"))</a></p>
+</div>
+<dl style="flex: 1 1 400px; min-width: 0; margin: 0; border-bottom: 1px solid #2A3B66">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 18px 0; border-top: 1px solid #2A3B66"><dt style="flex: 0 0 110px; font-size: 16px; color: #8DBDF5">@(L("Kluster", "Cluster"))</dt><dd style="flex: 1 1 220px; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600">@(L("K3s på ARM64 server", "K3s on an ARM64 server"))</dd></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 18px 0; border-top: 1px solid #2A3B66"><dt style="flex: 0 0 110px; font-size: 16px; color: #8DBDF5">@(L("Ingång", "Entry"))</dt><dd style="flex: 1 1 220px; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600">@(L("Cloudflare Tunnel, inga öppna portar", "Cloudflare Tunnel, no open ports"))</dd></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 18px 0; border-top: 1px solid #2A3B66"><dt style="flex: 0 0 110px; font-size: 16px; color: #8DBDF5">@(L("Leverans", "Delivery"))</dt><dd style="flex: 1 1 220px; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600">@(L("Staging först, sedan release", "Staging first, then release"))</dd></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 18px 0; border-top: 1px solid #2A3B66"><dt style="flex: 0 0 110px; font-size: 16px; color: #8DBDF5">Backup</dt><dd style="flex: 1 1 220px; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600">@(L("3-2-1-1 backup strategi, en air gap kopia", "3-2-1-1 backup strategy, one air-gapped copy"))</dd></div>
+</dl>
+</div>
+
+<div id="contact" style="color: #0D1528; background-color: #c9d4ea">
+<div class="w" style="padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px)">
+<h2 style="max-width: 11em; font-size: clamp(42px, 6.6vw, 100px); line-height: 0.96; font-weight: 750; letter-spacing: -0.04em">@(L("Har du ett uppdrag i tankarna?", "Have an assignment in mind?"))</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 80px; margin-top: clamp(40px, 5vw, 64px)">
+<div style="flex: 1 1 340px; min-width: 0">
+<p style="margin: 0; max-width: 22em; font-size: 22px; line-height: 1.45; font-weight: 500">@(L("Skicka några rader om behovet på LinkedIn, så hör jag av mig.", "Send a few lines about what you need on LinkedIn, and I'll get back to you."))</p>
+<p style="margin: 28px 0 0"><a class="btn bk" href="@SiteText.LinkedInUrl" target="_blank" rel="noopener noreferrer">@(L("Skriv till mig på LinkedIn", "Message me on LinkedIn"))</a></p>
+</div>
+</div>
+</div>
+</div>
 
 @code {
     [CascadingParameter] public required SiteText T { get; set; }
+
+    private string L(string sv, string en) => T.IsEnglish ? en : sv;
 }

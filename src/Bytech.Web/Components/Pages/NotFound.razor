@@ -1,4 +1,4 @@
-﻿@page "/not-found"
+@page "/not-found"
 @layout MainLayout
 
 <PageTitle>@T.NotFoundHeading – Bytech</PageTitle>
@@ -7,12 +7,10 @@
     <meta name="robots" content="noindex" />
 </HeadContent>
 
-<section class="section plain-page">
-    <div class="container">
-        <h1>@T.NotFoundHeading</h1>
-        <p>@T.NotFoundText</p>
-        <a class="button button-primary" href="@T.BasePath">@T.NotFoundCta</a>
-    </div>
+<section class="w plain-page">
+    <h1>@T.NotFoundHeading</h1>
+    <p>@T.NotFoundText</p>
+    <a class="btn by" href="@T.BasePath">@T.NotFoundCta</a>
 </section>
 
 @code {

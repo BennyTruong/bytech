@@ -153,15 +153,31 @@ public sealed record SiteText
     /// <summary>Link to a section on the main site's start page, also from the other sites.</summary>
     public string MainAnchor(string id) => $"{MainPath}#{id}";
 
+    /// <summary>
+    /// True when the page is served on bytech.se or on one of the sites' own hosts. The sites then
+    /// link to each other's addresses; on staging and in local runs they link to each other's paths.
+    /// </summary>
+    public bool OnPublicHosts { get; private init; }
+
+    /// <summary>Start page of a site in this page's language, or of the main site for null.</summary>
+    public string SitePath(SubSite? site) =>
+        site is null ? MainPath
+        : OnPublicHosts ? site.Url + (IsEnglish ? "/en" : "/")
+        : IsEnglish ? site.PathEn : site.PathSv;
+
     public static SiteText For(NavigationManager nav)
     {
         var path = nav.ToBaseRelativePath(nav.Uri).Split('?', '#')[0].Trim('/');
         var english = path.Equals("en", StringComparison.OrdinalIgnoreCase)
             || path.StartsWith("en/", StringComparison.OrdinalIgnoreCase);
-        var text = english ? En : Sv;
+        var host = new Uri(nav.Uri).Host;
+        var text = (english ? En : Sv) with
+        {
+            OnPublicHosts = host.Equals("bytech.se", StringComparison.OrdinalIgnoreCase) || SubSite.ForHost(host) is not null,
+        };
 
         // On its own host a site owns "/" and "/en", and the main site is another address.
-        if (SubSite.ForHost(new Uri(nav.Uri).Host) is { } hostSite)
+        if (SubSite.ForHost(host) is { } hostSite)
         {
             return text with { Site = hostSite, MainPath = StructuredData.SiteUrl + text.BasePath };
         }

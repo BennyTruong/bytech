@@ -2,8 +2,7 @@
 <a class="lang-toggle" href="@T.OtherLangPath" hreflang="@(T.IsEnglish ? "sv" : "en")"
    aria-label="@T.SwitchLanguageLabel" title="@T.SwitchLanguageLabel"
    data-lang-toggle data-enhance-nav="false">
-    <span class="@(T.IsEnglish ? null : "is-active")">SV</span>
-    <span class="@(T.IsEnglish ? "is-active" : null)">EN</span>
+    <span class="@(T.IsEnglish ? null : "is-active")">SV</span> / <span class="@(T.IsEnglish ? "is-active" : null)">EN</span>
 </a>
 
 @code {

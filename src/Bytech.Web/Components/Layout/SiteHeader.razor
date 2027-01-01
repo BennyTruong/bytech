@@ -1,40 +1,26 @@
-<header class="site-header" data-site-header>
-    <div class="container header-inner">
-        <a class="brand" href="@T.MainPath" aria-label="Bytech">
-            <img src="@Assets["img/bytech-logo.png"]" alt="Bytech" width="199" height="61" />
-        </a>
+<header class="w site-header">
+    <a class="brand" href="@T.SitePath(null)">
+        <img src="@Assets["img/bytech-logo-white.png"]" alt="Bytech" width="199" height="61" />
+    </a>
 
-        <nav class="site-nav" id="site-nav">
-            @foreach (var (id, label) in Links)
-            {
-                <a href="@T.Anchor(id)">@label</a>
-            }
-        </nav>
+    <nav class="sw site-nav" aria-label="@(T.IsEnglish ? "Sites" : "Webbplatser")">
+        @foreach (var (site, label) in Sites)
+        {
+            var current = site == T.Site;
+            <a class="@(current ? "nv cur" : "nv")" href="@T.SitePath(site)" aria-current="@(current ? "page" : null)">@label</a>
+        }
+    </nav>
 
-        <div class="header-actions">
-            <a class="icon-button header-social" href="@SiteText.LinkedInUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <Icon Name="linkedin" />
-            </a>
-
-            <LanguageToggle />
-
-            <button class="icon-button menu-button" type="button" aria-label="@T.MenuLabel" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
-                <Icon Name="menu" />
-            </button>
-        </div>
+    <div class="header-actions">
+        <LanguageToggle />
+        <a class="btn by header-cta" href="@T.Anchor("contact")">@(T.IsEnglish ? "Get in touch" : "Ta kontakt")</a>
     </div>
 </header>
 
 @code {
     [CascadingParameter] public required SiteText T { get; set; }
 
-    private IReadOnlyList<(string Id, string Label)> Links => T.Site == SubSite.Profile ? ProfileLinks(ProfileText.For(T))
-        : T.Site == SubSite.Portfolio ? PortfolioLinks(PortfolioText.For(T))
-        : [("expertise", T.NavExpertise), ("about", T.NavAbout), ("experience", T.NavExperience), ("contact", T.NavContact)];
-
-    private static IReadOnlyList<(string Id, string Label)> ProfileLinks(ProfileText p) =>
-        [("profile", p.NavProfile), ("experience", p.NavExperience), ("skills", p.NavSkills), ("education", p.NavEducation), ("contact", p.NavContact)];
-
-    private static IReadOnlyList<(string Id, string Label)> PortfolioLinks(PortfolioText p) =>
-        [("projects", p.NavProjects), ("tools", p.NavTools), ("contact", p.NavContact)];
+    private IReadOnlyList<(SubSite? Site, string Label)> Sites => T.IsEnglish
+        ? [(null, "Company"), (SubSite.Profile, "Consultant profile"), (SubSite.Portfolio, "Portfolio")]
+        : [(null, "Företaget"), (SubSite.Profile, "Konsultprofil"), (SubSite.Portfolio, "Portfolio")];
 }

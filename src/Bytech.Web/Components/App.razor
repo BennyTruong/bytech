@@ -1,4 +1,4 @@
-﻿@inject NavigationManager Nav
+@inject NavigationManager Nav
 
 <!DOCTYPE html>
 <html lang="@SiteText.For(Nav).Lang">
@@ -6,13 +6,14 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#141f34" />
+    <meta name="theme-color" content="#0D1528" />
     <base href="/" />
     <ResourcePreloader />
     <link rel="icon" href="@Assets["favicon.ico"]" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="@Assets["favicon.svg"]" />
     <link rel="apple-touch-icon" href="@Assets["apple-touch-icon.png"]" />
     <link rel="manifest" href="@Assets["site.webmanifest"]" />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <HeadOutlet />
 </head>
